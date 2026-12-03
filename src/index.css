@@ -1,0 +1,2085 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smart City Dashboard Design System - Professional, Modern, Elegant
+All colors MUST be HSL for consistency.
+*/
+
+@layer base {
+  :root {
+    /* Brand Color Design Tokens */
+    --color-emerald-mint: #10B981;
+    --color-vibrant-seafoam: #0BB8A1;
+    --color-electric-aqua: #08B7C2;
+    --color-bright-cyan: #08A6C3;
+    --color-ocean-teal: #0B8FAB;
+    --color-deep-cerulean: #0E7390;
+    --color-deep-ocean-blue: #015F86;
+    --color-navy-dark: #014E74;
+
+    --kpi-card-radius: 14px;
+    --kpi-top-accent-height: 3.5px;
+    --kpi-card-shadow: 0 4px 14px -2px rgba(8, 183, 194, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    --kpi-card-hover-shadow: 0 10px 24px -2px rgba(8, 183, 194, 0.2);
+
+    /* Core Theme Colors - Crisp Enterprise Light Surface */
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    /* Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --card-hover: 210 25% 97%;
+
+    /* Popover System */
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Smart City Primary - Signature Enterprise Aqua-Teal */
+    --primary: 187 88% 34%;
+    --primary-light: 184 92% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 184 92% 55%;
+
+    /* Secondary - Sophisticated Clean Slate */
+    --secondary: 210 20% 95%;
+    --secondary-foreground: 222 47% 11%;
+    --secondary-dark: 210 20% 90%;
+
+    /* Muted System */
+    --muted: 210 20% 95%;
+    --muted-foreground: 215 16% 47%;
+
+    /* Accent - Tech Aqua Highlight */
+    --accent: 184 92% 40%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 172 89% 45%;
+
+    /* Alert System - Consistent Enterprise Semantics */
+    --destructive: 0 91% 71%;
+    --destructive-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+    --success: 160 84% 39%;
+    --success-foreground: 0 0% 100%;
+
+    /* Border & Input System */
+    --border: 214 24% 91%;
+    --input: 214 24% 91%;
+    --ring: 187 88% 34%;
+
+    /* Smart City Gradients - Premium Aqua-Teal */
+    --gradient-primary: linear-gradient(135deg, #0BB8A1 0%, #08B7C2 50%, #0E7390 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(210 20% 96%), hsl(214 24% 92%));
+    --gradient-hero: linear-gradient(135deg, #015F86 0%, #08B7C2 50%, #0BB8A1 100%);
+    --gradient-card: linear-gradient(145deg, #FFFFFF 0%, #F8FAFC 100%);
+
+    /* Animated Blob Gradients */
+    --blob-1: radial-gradient(circle, hsl(184 80% 88% / 0.5), hsl(184 80% 78% / 0));
+    --blob-2: radial-gradient(circle, hsl(172 75% 88% / 0.45), hsl(172 75% 78% / 0));
+    --blob-3: radial-gradient(circle, hsl(160 70% 88% / 0.5), hsl(160 70% 78% / 0));
+    --blob-4: radial-gradient(circle, hsl(197 85% 90% / 0.45), hsl(197 85% 80% / 0));
+
+    /* Smart City Shadows */
+    --shadow-card: 0 4px 14px -2px rgba(8, 183, 194, 0.07), 0 2px 6px -1px rgba(0, 0, 0, 0.03);
+    --shadow-card-hover: 0 10px 24px -2px rgba(8, 183, 194, 0.16), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    --shadow-glow: 0 0 35px rgba(8, 183, 194, 0.3);
+
+    /* Dashboard Metrics */
+    --metric-online: 160 84% 39%;
+    --metric-offline: 0 84% 60%;
+    --metric-warning: 38 92% 50%;
+    --metric-info: 184 92% 40%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 198 98% 25%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 184 92% 40%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 197 90% 32%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 197 80% 35%;
+    --sidebar-ring: 184 92% 40%;
+
+    /* Animations */
+    --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* Core Dark Theme - Cyber Midnight Navy Board Palette */
+    --background: 215 55% 6%; /* #05101D - Deep Midnight Navy Board Background */
+    --foreground: 210 20% 96%;
+
+    /* Dark Card System - Level 1 Surface */
+    --card: 215 45% 10%; /* #091729 */
+    --card-foreground: 210 20% 96%;
+    --card-hover: 215 45% 14%; /* #0D2038 */
+
+    /* Dark Popover - Level 2 Surface */
+    --popover: 215 45% 10%;
+    --popover-foreground: 210 20% 96%;
+
+    /* Dark Primary - Cyan Neon #00E5FF & Highlight Aqua #00D2FF */
+    --primary: 187 100% 50%; /* #00E5FF */
+    --primary-light: 191 100% 50%; /* #00D2FF */
+    --primary-foreground: 215 55% 6%;
+    --primary-glow: 187 100% 60%;
+
+    /* Dark Secondary - Level 2 Surface */
+    --secondary: 215 45% 13%;
+    --secondary-foreground: 210 20% 96%;
+    --secondary-dark: 215 45% 9%;
+
+    /* Dark Muted System - Secondary text: #8EA3BE */
+    --muted: 215 45% 13%;
+    --muted-foreground: 213 25% 65%; /* #8EA3BE */
+
+    /* Dark Accent - Luminous Cyan Highlight #00D2FF */
+    --accent: 191 100% 50%;
+    --accent-foreground: 215 55% 6%;
+    --accent-light: 187 100% 50%;
+
+    /* Dark Alert System */
+    --destructive: 350 89% 75%;
+    --destructive-foreground: 215 55% 6%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 215 55% 6%;
+    --success: 160 84% 45%;
+    --success-foreground: 215 55% 6%;
+
+    /* Dark Borders - Cyber navy border */
+    --border: 215 35% 18%; /* #19304B */
+    --input: 215 35% 18%;
+    --ring: 191 100% 50%;
+
+    /* Dark Gradients */
+    --gradient-primary: linear-gradient(135deg, #00A3FF 0%, #00E5FF 100%);
+    --gradient-secondary: linear-gradient(180deg, #051C33 0%, #031122 100%);
+    --gradient-hero: linear-gradient(135deg, #031326 0%, #071F3B 50%, #03294C 100%);
+    --gradient-card: linear-gradient(180deg, #071F3B 0%, #05152A 100%);
+
+    /* Dark Shadows */
+    --shadow-card: 0 0 16px -2px rgba(14, 116, 224, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-card-hover: 0 0 22px -2px rgba(0, 210, 255, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --shadow-glow: 0 0 25px rgba(0, 229, 255, 0.3);
+
+    /* Dark Dashboard Metrics */
+    --metric-online: 160 84% 45%;
+    --metric-offline: 0 84% 65%;
+    --metric-warning: 38 92% 55%;
+    --metric-info: 191 100% 50%;
+
+    /* Dark Sidebar */
+    --sidebar-background: 215 55% 7%; /* #06111E */
+    --sidebar-foreground: 210 20% 96%;
+    --sidebar-primary: 191 100% 50%;
+    --sidebar-primary-foreground: 215 55% 6%;
+    --sidebar-accent: 215 45% 13%;
+    --sidebar-accent-foreground: 210 20% 96%;
+    --sidebar-border: 215 35% 18%;
+    --sidebar-ring: 191 100% 50%;
+  }
+
+  @media (max-width: 767px) {
+    .dark {
+      /* Animated Blob Gradients - Dark Mode for Mobile */
+      --blob-1: radial-gradient(circle, hsl(190 70% 30% / 0.4), hsl(190 70% 20% / 0));
+      --blob-2: radial-gradient(circle, hsl(280 60% 33% / 0.3), hsl(280 60% 23% / 0));
+      --blob-3: radial-gradient(circle, hsl(140 50% 30% / 0.4), hsl(140 50% 20% / 0));
+      --blob-4: radial-gradient(circle, hsl(200 80% 33% / 0.3), hsl(200 80% 23% / 0));
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-border;
+  }
+
+}
+
+/* Smart City Utility Classes */
+@layer utilities {
+
+  /* Gradient Utilities */
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-secondary {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-cyber {
+    background: var(--gradient-cyber);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  /* Shadow Utilities */
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-card-hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  /* Smart City Application Typography System */
+  .app-page-title {
+    @apply text-[28px] sm:text-[32px] font-bold leading-[36px] sm:leading-[40px] tracking-tight;
+    color: #0E7390;
+    letter-spacing: -0.025em;
+  }
+
+  .dark .app-page-title {
+    color: #38bdf8 !important;
+  }
+
+  .app-page-subtitle {
+    @apply text-[14px] font-normal leading-[20px] text-muted-foreground;
+    color: #64748B;
+  }
+
+  .dark .app-page-subtitle {
+    color: #94A3B8;
+  }
+
+  .app-section-title {
+    @apply text-[18px] sm:text-[20px] font-bold leading-[24px];
+    color: #0E7390;
+    position: relative;
+    padding-left: 14px;
+    letter-spacing: -0.015em;
+  }
+
+  .dark .app-section-title {
+    color: #38bdf8 !important;
+  }
+
+  .app-section-title::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 4px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #10B981 0%, #08B7C2 100%);
+  }
+
+  .app-card-title {
+    @apply text-[16px] sm:text-[18px] font-bold leading-[22px];
+    color: #0E7390;
+    letter-spacing: -0.01em;
+  }
+
+  .dark .app-card-title {
+    color: #f1f5f9 !important;
+  }
+
+  .app-system-title {
+    @apply text-[17px] sm:text-[18px] font-bold leading-[22px];
+    color: #0E7390;
+  }
+
+  .dark .app-system-title {
+    color: #f1f5f9 !important;
+  }
+
+  .app-body-text {
+    @apply text-[14px] sm:text-[15.5px] font-normal leading-[22px];
+  }
+
+  .app-metadata-text {
+    @apply text-[12px] sm:text-[13px] font-medium leading-[17px];
+  }
+
+  .app-metric-large {
+    @apply text-[36px] font-semibold leading-[40px];
+  }
+
+  .app-metric-small {
+    @apply text-[14px] leading-[20px];
+  }
+
+  .app-kpi-value {
+    @apply text-[34px] sm:text-[38px] font-extrabold leading-[40px];
+  }
+
+  /* Smart City Component Styles */
+  .dashboard-card {
+    @apply bg-card border border-border rounded-2xl shadow-card hover:shadow-card-hover transition-all duration-300;
+  }
+
+  .metric-card {
+    @apply dashboard-card p-6 space-y-4;
+  }
+
+  .kpi-card {
+    @apply bg-card border border-border rounded-lg px-[12px] py-[10px] shadow-[0_2px_10px_-2px_hsl(195_85%_35%_/_0.06)];
+  }
+
+
+  .glass-effect {
+    @apply bg-white/10 backdrop-blur-sm border border-white/20;
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary bg-clip-text text-transparent;
+  }
+
+  /* NEW: Landing Page Specific Gradient (Cyan to Blue) */
+  .text-gradient-public {
+    @apply bg-gradient-to-r from-[#42E3F5] to-[#3b82f6] bg-clip-text text-transparent;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  /* Animated Gradient Blobs */
+  .gradient-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.6;
+    will-change: transform;
+  }
+
+  .blob-1 {
+    width: 600px;
+    height: 600px;
+    background: var(--blob-1);
+    animation: blob-drift-1 25s ease-in-out infinite;
+    top: -10%;
+    left: -10%;
+  }
+
+  .blob-2 {
+    width: 500px;
+    height: 500px;
+    background: var(--blob-2);
+    animation: blob-drift-2 30s ease-in-out infinite;
+    top: 20%;
+    right: -5%;
+  }
+
+  .blob-3 {
+    width: 550px;
+    height: 550px;
+    background: var(--blob-3);
+    animation: blob-drift-3 28s ease-in-out infinite;
+    bottom: -10%;
+    left: 30%;
+  }
+
+  .blob-4 {
+    width: 450px;
+    height: 450px;
+    background: var(--blob-4);
+    animation: blob-drift-4 32s ease-in-out infinite;
+    bottom: 10%;
+    right: 20%;
+  }
+
+  @keyframes blob-drift-1 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes blob-drift-2 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(-50px, 30px) scale(0.9);
+    }
+
+    66% {
+      transform: translate(20px, -20px) scale(1.1);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes blob-drift-3 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(30px, 30px) scale(1.1);
+    }
+
+    66% {
+      transform: translate(-30px, -30px) scale(0.9);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  @keyframes blob-drift-4 {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+
+    33% {
+      transform: translate(-30px, -50px) scale(0.9);
+    }
+
+    66% {
+      transform: translate(40px, 20px) scale(1.1);
+    }
+
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+}
+
+/* Smart City Animations */
+@layer components {
+  .input-base {
+    @apply flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-base ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 md:text-sm;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+
+/* ==================================
+   Extracted Component Internal CSS
+   ================================== */
+
+/* Dashboard styles */
+.card-kpi {
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+  border-radius: 8px;
+  padding: 16px 20px;
+  box-shadow: 0 2px 10px -2px hsl(195 85% 35% / 0.06);
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+
+.kpi-label {
+  @apply app-card-title;
+  color: hsl(var(--foreground));
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.kpi-value {
+  @apply app-kpi-value;
+  color: hsl(var(--foreground));
+}
+
+.kpi-chart-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.kpi-donut {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-donut::after {
+  content: "";
+  width: 44px;
+  height: 44px;
+  background: hsl(var(--background));
+  border-radius: 9999px;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+}
+
+.donut-devices {
+  background: conic-gradient(#22c55e 0% 80%, #eab308 80% 90%, #F87171 90% 100%);
+}
+
+.donut-gateway {
+  background: conic-gradient(#22c55e 0% 70%, #eab308 70% 85%, #F87171 85% 100%);
+}
+
+.donut-alerts {
+  background: conic-gradient(#F87171 0% 40%, #eab308 40% 70%, #22c55e 70% 100%);
+}
+
+.donut-bin {
+  background: conic-gradient(#22c55e 0% 70%, #eab308 70% 85%, #F87171 85% 100%);
+}
+
+.donut-data {
+  background: conic-gradient(#22c55e 0% 60%, #3b82f6 60% 100%);
+}
+
+.donut-health {
+  background: conic-gradient(#22c55e 0% 65%, #eab308 65% 85%, #F87171 85% 100%);
+}
+
+.kpi-stat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 22px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex-grow: 1;
+}
+
+.kpi-stat-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: hsl(var(--foreground));
+  width: 100%;
+}
+
+.kpi-stat-label-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.kpi-stat-label {
+  @apply app-body-text;
+  white-space: normal;
+  word-break: break-word;
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  color: hsl(var(--foreground));
+}
+
+.kpi-stat-value {
+  @apply app-body-text;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  flex-shrink: 0;
+  color: hsl(var(--foreground));
+}
+
+.kpi-dot {
+  width: 9.5px;
+  height: 9.5px;
+  border-radius: 9999px;
+  flex: 0 0 auto;
+}
+
+.kpi-dot-active {
+  background: #22c55e;
+}
+
+.kpi-dot-inactive {
+  background: #eab308;
+}
+
+.kpi-dot-offline {
+  background: #F87171;
+}
+
+.kpi-subtext {
+  @apply app-metadata-text;
+  margin-top: 16px;
+  color: hsl(var(--muted-foreground));
+}
+
+.kpi-progress-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+
+.kpi-metric-label {
+  width: 50px;
+  font-weight: 600;
+  color: hsl(var(--muted-foreground));
+}
+
+.kpi-progress-container {
+  flex-grow: 1;
+  background: hsl(var(--muted));
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.kpi-progress-bar {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.kpi-metric-value {
+  width: 18px;
+  text-align: right;
+  font-weight: 700;
+  color: hsl(var(--foreground));
+}
+
+.mt-4 {
+  margin-top: 6px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto 40px;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: hsl(var(--foreground));
+}
+
+.label-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 70px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 10px;
+}
+
+.bar {
+  width: 3px;
+  border-radius: 1px;
+}
+
+.val {
+  @apply app-body-text;
+  text-align: right;
+  color: hsl(var(--foreground));
+}
+
+
+/* MapboxMap styles */
+@keyframes mb-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+
+  70% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.mb-marker-inner:hover {
+  transform: scale(1.12);
+}
+
+.mapboxgl-popup-content {
+  border-radius: 14px !important;
+  padding: 14px 16px !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18) !important;
+}
+
+.mapboxgl-popup-tip {
+  display: none !important;
+}
+
+/* ==========================================================================
+   TOP HEADER ACTION BUTTONS (ENTERPRISE AQUA-TEAL GLASS SYSTEM)
+   Refined frosted glass buttons, subtle borders & elegant micro-interactions
+   ========================================================================== */
+header.fixed.top-0 .md\:flex button,
+header.fixed.top-0 button:has(> svg.lucide-moon),
+header.fixed.top-0 button:has(> svg.lucide-sun),
+header.fixed.top-0 button:has(> svg.lucide-bell),
+header.fixed.top-0 button:has(> svg.lucide-user),
+header button:has(> svg.lucide-moon),
+header button:has(> svg.lucide-sun),
+header button:has(> svg.lucide-bell),
+header button:has(> svg.lucide-user) {
+  background: rgba(8, 183, 194, 0.08) !important;
+  border: 1px solid rgba(8, 166, 195, 0.22) !important;
+  border-radius: 9px !important;
+  color: #0E7390 !important;
+  width: 36px !important;
+  height: 36px !important;
+  box-shadow: 0 1px 4px rgba(8, 183, 194, 0.08) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+header.fixed.top-0 .md\:flex button:hover,
+header.fixed.top-0 button:has(> svg.lucide-moon):hover,
+header.fixed.top-0 button:has(> svg.lucide-sun):hover,
+header.fixed.top-0 button:has(> svg.lucide-bell):hover,
+header.fixed.top-0 button:has(> svg.lucide-user):hover,
+header button:has(> svg.lucide-moon):hover,
+header button:has(> svg.lucide-sun):hover,
+header button:has(> svg.lucide-bell):hover,
+header button:has(> svg.lucide-user):hover {
+  background: rgba(8, 183, 194, 0.16) !important;
+  border-color: rgba(8, 183, 194, 0.45) !important;
+  color: #08B7C2 !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(8, 183, 194, 0.22) !important;
+}
+
+.dark header.fixed.top-0 .md\:flex button,
+.dark header.fixed.top-0 button:has(> svg.lucide-moon),
+.dark header.fixed.top-0 button:has(> svg.lucide-sun),
+.dark header.fixed.top-0 button:has(> svg.lucide-bell),
+.dark header.fixed.top-0 button:has(> svg.lucide-user),
+.dark header button:has(> svg.lucide-moon),
+.dark header button:has(> svg.lucide-sun),
+.dark header button:has(> svg.lucide-bell),
+.dark header button:has(> svg.lucide-user) {
+  background: rgba(15, 23, 42, 0.7) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #38bdf8 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark header.fixed.top-0 .md\:flex button:hover,
+.dark header.fixed.top-0 button:has(> svg.lucide-moon):hover,
+.dark header.fixed.top-0 button:has(> svg.lucide-sun):hover,
+.dark header.fixed.top-0 button:has(> svg.lucide-bell):hover,
+.dark header.fixed.top-0 button:has(> svg.lucide-user):hover,
+.dark header button:has(> svg.lucide-moon):hover,
+.dark header button:has(> svg.lucide-sun):hover,
+.dark header button:has(> svg.lucide-bell):hover,
+.dark header button:has(> svg.lucide-user):hover {
+  background: rgba(8, 183, 194, 0.2) !important;
+  border-color: rgba(8, 183, 194, 0.5) !important;
+  color: #38bdf8 !important;
+  box-shadow: 0 4px 14px rgba(8, 183, 194, 0.35) !important;
+}
+
+header.fixed.top-0 .md\:flex button svg,
+header.fixed.top-0 button svg.lucide-moon,
+header.fixed.top-0 button svg.lucide-sun,
+header.fixed.top-0 button svg.lucide-bell,
+header.fixed.top-0 button svg.lucide-user,
+header button svg.lucide-moon,
+header button svg.lucide-sun,
+header button svg.lucide-bell,
+header button svg.lucide-user {
+  color: inherit !important;
+  stroke: currentColor !important;
+  transition: color 0.2s ease, stroke 0.2s ease, transform 0.25s ease !important;
+}
+
+/* Notification Badge '3' */
+header.fixed.top-0 button .bg-destructive,
+header.fixed.top-0 button [class*="destructive"],
+header button .bg-destructive,
+header button [class*="destructive"] {
+  background: #F87171 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(248, 113, 113, 0.35) !important;
+  border: 2px solid #FFFFFF !important;
+  font-weight: 700 !important;
+  font-size: 10px !important;
+}
+
+.dark header.fixed.top-0 button .bg-destructive,
+.dark header.fixed.top-0 button [class*="destructive"],
+.dark header button .bg-destructive,
+.dark header button [class*="destructive"] {
+  border-color: #0f172a !important;
+}
+
+/* ==========================================================================
+   COMPLETE DARK THEME & RESPONSIVE DESIGN SYSTEM
+   Supports Top Header, Left Sidebar, All Cards, Charts & Typography
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. TOP NAVIGATION HEADER (Light & Dark Mode)
+   -------------------------------------------------------------------------- */
+header.fixed.top-0,
+header[class*="fixed"][class*="top-0"] {
+  background: rgba(255, 255, 255, 0.96) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(8, 166, 195, 0.18) !important;
+  box-shadow: 0 2px 14px -2px rgba(8, 183, 194, 0.08) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.dark header.fixed.top-0,
+.dark header[class*="fixed"][class*="top-0"],
+.dark header {
+  background: rgba(15, 23, 42, 0.95) !important;
+  backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(8, 166, 195, 0.25) !important;
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark header.fixed.top-0 h1.app-card-title,
+.dark header.fixed.top-0 h1.app-section-title,
+.dark header.fixed.top-0 h1 {
+  background: linear-gradient(135deg, #08B7C2 0%, #0BB8A1 50%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.dark header.fixed.top-0 p.app-metadata-text {
+  color: #38bdf8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   2. LEFT SIDEBAR NAVIGATION (Light & Dark Mode)
+   -------------------------------------------------------------------------- */
+aside,
+aside.w-64,
+aside.fixed,
+aside.fixed.left-0,
+aside[class*="w-64"],
+[data-sidebar="sidebar"] {
+  border-left: 4px solid #00A7B5 !important;
+  background: linear-gradient(180deg, #F0F6F8 0%, #EBF2F6 100%) !important;
+  border-right: 1px solid rgba(8, 183, 194, 0.16) !important;
+  box-shadow: 2px 0 12px -2px rgba(8, 183, 194, 0.06) !important;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+.dark aside,
+.dark aside.w-64,
+.dark aside.fixed,
+.dark aside[class*="w-64"],
+.dark [data-sidebar="sidebar"] {
+  background:
+    radial-gradient(circle at 10% 90%, rgba(8, 183, 194, 0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #0f172a 0%, #0b1329 50%, #080d1a 100%) !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.6) !important;
+}
+
+aside h2,
+aside.w-64 h2,
+aside.fixed h2,
+aside[class*="w-64"] h2 {
+  color: #475569 !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+}
+
+.dark aside h2,
+.dark aside.w-64 h2,
+.dark aside.fixed h2,
+.dark aside[class*="w-64"] h2 {
+  color: #94A3B8 !important;
+}
+
+/* Inactive links in Sidebar */
+aside a:not(.active):not(.bg-primary),
+aside button:not(.bg-primary) {
+  color: #0F172A !important;
+  font-weight: 550 !important;
+  transition: all 0.2s ease !important;
+}
+
+.dark aside a:not(.active):not(.bg-primary),
+.dark aside button:not(.bg-primary) {
+  color: #E2E8F0 !important;
+}
+
+aside a:not(.active):not(.bg-primary) svg,
+aside button:not(.bg-primary) svg {
+  color: #00A7B5 !important;
+  stroke: #00A7B5 !important;
+  width: 20px !important;
+  height: 20px !important;
+  flex-shrink: 0 !important;
+}
+
+.dark aside a:not(.active):not(.bg-primary) svg,
+.dark aside button:not(.bg-primary) svg {
+  color: #38BDF8 !important;
+  stroke: #38BDF8 !important;
+}
+
+/* Hover states in Sidebar */
+aside a:not(.active):not(.bg-primary):hover,
+aside button:not(.bg-primary):hover {
+  background: rgba(0, 167, 181, 0.08) !important;
+  color: #008794 !important;
+}
+
+.dark aside a:not(.active):not(.bg-primary):hover,
+.dark aside button:not(.bg-primary):hover {
+  background: rgba(8, 183, 194, 0.12) !important;
+  color: #38BDF8 !important;
+}
+
+aside a:not(.active):not(.bg-primary):hover svg,
+aside button:not(.bg-primary):hover svg {
+  color: #008794 !important;
+  stroke: #008794 !important;
+}
+
+.dark aside a:not(.active):not(.bg-primary):hover svg,
+.dark aside button:not(.bg-primary):hover svg {
+  color: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+/* Active Navigation Item in Sidebar */
+aside a.bg-primary,
+aside a.active,
+aside button.bg-primary {
+  background: #D8F3F7 !important;
+  border: 1px solid rgba(0, 167, 181, 0.22) !important;
+  color: #00A7B5 !important;
+  box-shadow: none !important;
+}
+
+.dark aside a.bg-primary,
+.dark aside a.active,
+.dark aside button.bg-primary {
+  background: rgba(8, 183, 194, 0.16) !important;
+  border: 1px solid rgba(56, 189, 248, 0.25) !important;
+  color: #38BDF8 !important;
+  box-shadow: none !important;
+}
+
+aside a.bg-primary svg,
+aside a.active svg,
+aside button.bg-primary svg {
+  color: #00A7B5 !important;
+  stroke: #00A7B5 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. UNIVERSAL CARDS IN DARK THEME
+   -------------------------------------------------------------------------- */
+/* Bottom KPI cards & Overview System Cards */
+.dark .kpi-card,
+.dark .card-kpi {
+  background: linear-gradient(180deg, #071F3B 0%, #05152A 100%) !important;
+  border-color: #1A3B66 !important;
+  border-top-color: #00A3FF !important;
+  box-shadow: 0 0 16px -2px rgba(14, 116, 224, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .kpi-card:hover,
+.dark .card-kpi:hover {
+  border-top-color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 20px -2px rgba(56, 189, 248, 0.35) !important;
+}
+
+.dark .kpi-card .kpi-label,
+.dark .card-kpi .kpi-label {
+  color: #8EA3BE !important;
+}
+
+.dark .kpi-card .kpi-subtext,
+.dark .card-kpi .kpi-subtext {
+  color: #38bdf8 !important;
+}
+
+/* Top Analytics KPI Cards (Drainage, Water, Bins, Parking, Dashboard, Alerts, Analytics) */
+.dark .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-6>div,
+.dark .grid.grid-cols-2.md\:grid-cols-3.xl\:grid-cols-5>div,
+.dark .grid.grid-cols-2.xl\:grid-cols-6>div,
+.dark .water-analytics-kpi-grid>div,
+.dark .drainage-analytics-kpi-grid>div,
+.dark .bin-analytics-kpi-grid>div,
+.dark .parking-analytics-kpi-grid>div,
+.dark .monitoring-stats-kpi-grid>div,
+.dark .alerts-kpi-grid>div {
+  background: linear-gradient(180deg, #071F3B 0%, #05152A 100%) !important;
+  border-color: #1A3B66 !important;
+  border-top-color: #00A3FF !important;
+  border-top-width: 2px !important;
+  box-shadow: 0 0 16px -2px rgba(14, 116, 224, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-6>div:hover,
+.dark .grid.grid-cols-2.md\:grid-cols-3.xl\:grid-cols-5>div:hover,
+.dark .grid.grid-cols-2.xl\:grid-cols-6>div:hover,
+.dark .water-analytics-kpi-grid>div:hover,
+.dark .drainage-analytics-kpi-grid>div:hover,
+.dark .bin-analytics-kpi-grid>div:hover,
+.dark .parking-analytics-kpi-grid>div:hover,
+.dark .monitoring-stats-kpi-grid>div:hover,
+.dark .alerts-kpi-grid>div:hover {
+  background: linear-gradient(180deg, #0E2A4F 0%, #081B33 100%) !important;
+  border-top-color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 0 20px -2px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-6 h3.app-card-title,
+.dark .grid.grid-cols-2.md\:grid-cols-3.xl\:grid-cols-5 h3.app-card-title,
+.dark .grid.grid-cols-2.xl\:grid-cols-6 h3.app-card-title,
+.dark .water-analytics-kpi-grid h3.app-card-title,
+.dark .drainage-analytics-kpi-grid h3.app-card-title,
+.dark .bin-analytics-kpi-grid h3.app-card-title,
+.dark .parking-analytics-kpi-grid h3.app-card-title,
+.dark .monitoring-stats-kpi-grid h3.app-card-title,
+.dark .alerts-kpi-grid h3.app-card-title,
+.dark .grid.grid-cols-2.md\:grid-cols-3.lg\:grid-cols-6 h3,
+.dark .grid.grid-cols-2.md\:grid-cols-3.xl\:grid-cols-5 h3,
+.dark .grid.grid-cols-2.xl\:grid-cols-6 h3,
+.dark .water-analytics-kpi-grid h3,
+.dark .drainage-analytics-kpi-grid h3,
+.dark .bin-analytics-kpi-grid h3,
+.dark .parking-analytics-kpi-grid h3,
+.dark .monitoring-stats-kpi-grid h3,
+.dark .alerts-kpi-grid h3 {
+  color: #f1f5f9 !important;
+}
+
+/* Monitoring Analytics Chart Cards */
+.dark .grid.grid-cols-1.xl\:grid-cols-\[1\.85fr_1fr\]>div {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.dark .grid.grid-cols-1.xl\:grid-cols-\[1\.85fr_1fr\] h3.app-card-title,
+.dark .grid.grid-cols-1.xl\:grid-cols-\[1\.85fr_1fr\] .app-card-title {
+  color: #f1f5f9 !important;
+}
+
+.dark .grid.grid-cols-1.xl\:grid-cols-\[1\.85fr_1fr\] .app-kpi-value {
+  color: #f1f5f9 !important;
+}
+
+/* Area Monitoring Glass Cards - Static Elevation on Hover (Harmonized with Smart Parking) */
+.hover-lift,
+.glass.hover-lift,
+.glass.hover-lift.tech-border,
+.water-tank-card,
+.drainage-chamber-card,
+.card-kpi,
+.kpi-card {
+  transform: none !important;
+  border-radius: 14px !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.hover-lift:hover,
+.glass.hover-lift:hover,
+.glass.hover-lift.tech-border:hover,
+.water-tank-card:hover,
+.drainage-chamber-card:hover,
+.card-kpi:hover,
+.kpi-card:hover {
+  transform: none !important;
+}
+
+/* Ensure Area Monitoring details card title & text never get clipped on any laptop screen */
+.glass.hover-lift.tech-border .line-clamp-2,
+.water-tank-card .line-clamp-2,
+.drainage-chamber-card .line-clamp-2 {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+  word-break: break-word !important;
+  overflow-wrap: break-word !important;
+}
+
+/* Ensure 3-column metric cells in Area Monitoring cards never overflow their cell */
+.glass.hover-lift.tech-border .grid.grid-cols-3 > div,
+.water-tank-card .grid.grid-cols-3 > div,
+.drainage-chamber-card .grid.grid-cols-3 > div {
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Eliminate opacity pulsating animations on Area Monitoring cards so cards never blink or disappear */
+.glass.hover-lift.tech-border.animate-pulse,
+.glass.tech-border.animate-pulse,
+.animate-pulse:has(> .glass.hover-lift.tech-border),
+.glass.hover-lift.tech-border {
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+/* Suppress floating tooltip popups on cursor hover over abnormal cards (matches Smart Parking experience) */
+[data-radix-popper-content-wrapper]:has(.border-destructive),
+div[role="tooltip"]:has(.border-destructive),
+.border-destructive.bg-card[data-side] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Prevent Dashboard Header Logo & Title from navigating to Landing Page */
+header.fixed.top-0 .group,
+header.fixed.top-0 .group * {
+  pointer-events: none !important;
+  cursor: default !important;
+  user-select: none !important;
+}
+
+.dark .glass.hover-lift.tech-border,
+.dark .glass.tech-border {
+  background: linear-gradient(180deg, #1e293b 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+  border-color: rgba(8, 166, 195, 0.25) !important;
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.5) !important;
+  transform: none !important;
+}
+
+.dark .glass.hover-lift.tech-border:hover {
+  background: linear-gradient(180deg, #1e293b 0%, rgba(15, 23, 42, 0.95) 100%) !important;
+  border-color: rgba(8, 183, 194, 0.45) !important;
+  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.65) !important;
+  transform: none !important;
+}
+
+.dark .glass.hover-lift.tech-border h3.app-card-title {
+  color: #38bdf8 !important;
+}
+
+/* Overview Header Info Widgets handled by Dashboard.css .env-status-unified-bar */
+
+/* Soft Metrics Badges & Pills */
+.dark .parking-metric-pill,
+.dark .glass.tech-border .bg-slate-50,
+.dark .glass.tech-border .dark\:bg-slate-800\/40 {
+  background: rgba(8, 183, 194, 0.1) !important;
+  border-color: rgba(8, 166, 195, 0.25) !important;
+}
+
+.dark .parking-metric-pill:hover,
+.dark .glass.tech-border .bg-slate-50:hover,
+.dark .glass.tech-border .dark\:bg-slate-800\/40:hover {
+  background: rgba(8, 183, 194, 0.18) !important;
+  border-color: rgba(8, 166, 195, 0.4) !important;
+}
+
+.dark .parking-layout-container {
+  background: rgba(15, 23, 42, 0.6) !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Dark Mode Headings & Text */
+.dark h1.app-page-title,
+.dark .app-page-title {
+  color: #38bdf8 !important;
+}
+
+.dark h2.app-section-title,
+.dark .app-section-title {
+  color: #38bdf8 !important;
+}
+
+.dark .app-card-title {
+  color: #f1f5f9 !important;
+}
+
+.dark .app-system-title {
+  color: #f1f5f9 !important;
+}
+
+/* Recharts Dark Mode Contrast */
+.dark .recharts-cartesian-grid line {
+  stroke: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark .recharts-text,
+.dark .recharts-text tspan {
+  fill: #94a3b8 !important;
+}
+
+.dark .recharts-default-tooltip {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. SIDEBAR SUBMENU & EXPANDABLE NAV GROUPS
+   -------------------------------------------------------------------------- */
+aside div.border-l {
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+aside div.border-l a {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+aside div.border-l a:hover {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark aside div.border-l {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.dark aside div.border-l a {
+  color: #94a3b8 !important;
+}
+
+.dark aside div.border-l a:hover {
+  color: #38bdf8 !important;
+  background: rgba(8, 183, 194, 0.12) !important;
+}
+
+.dark aside div.border-l a[class*="text-primary"],
+.dark aside div.border-l a.active {
+  color: #38bdf8 !important;
+  background: rgba(8, 183, 194, 0.2) !important;
+  font-weight: 600 !important;
+}
+
+/* Sidebar Mobile Logout */
+aside button:has(> svg.lucide-log-out) {
+  color: rgba(255, 255, 255, 0.8) !important;
+}
+
+aside button:has(> svg.lucide-log-out):hover {
+  color: #F87171 !important;
+  background: rgba(248, 113, 113, 0.12) !important;
+}
+
+.dark aside button:has(> svg.lucide-log-out) {
+  color: #94a3b8 !important;
+}
+
+.dark aside button:has(> svg.lucide-log-out):hover {
+  color: #FDA4AF !important;
+  background: rgba(248, 113, 113, 0.12) !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. UNIVERSAL CARDS, MODALS, DROPDOWNS & TABLES IN DARK THEME
+   -------------------------------------------------------------------------- */
+.dark .card,
+.dark .bg-card {
+  background-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  color: #f1f5f9 !important;
+}
+
+.dark .card-header,
+.dark .card-content,
+.dark .card-footer {
+  color: #f1f5f9 !important;
+}
+
+/* Universal Dropdown & Popover Menus in Dark Mode */
+.dark [role="dialog"],
+.dark [role="menu"],
+.dark [data-radix-popper-content-wrapper]>div,
+.dark .dropdown-menu-content {
+  background-color: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+.dark [role="menuitem"],
+.dark .dropdown-menu-item {
+  color: #e2e8f0 !important;
+}
+
+.dark [role="menuitem"]:hover,
+.dark [role="menuitem"]:focus,
+.dark .dropdown-menu-item:hover {
+  background-color: rgba(8, 183, 194, 0.15) !important;
+  color: #38bdf8 !important;
+}
+
+/* Universal Inputs & Selects in Dark Mode */
+.dark input:not([type="checkbox"]):not([type="radio"]),
+.dark select,
+.dark textarea {
+  background-color: #0f172a !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f1f5f9 !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #64748b !important;
+}
+
+/* Universal Data Tables in Dark Mode */
+.dark table {
+  color: #f1f5f9 !important;
+}
+
+.dark th {
+  background-color: rgba(15, 23, 42, 0.7) !important;
+  color: #94a3b8 !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+.dark td {
+  border-color: rgba(255, 255, 255, 0.06) !important;
+  color: #e2e8f0 !important;
+}
+
+.dark tr:hover td {
+  background-color: rgba(8, 183, 194, 0.06) !important;
+}
+
+/* ==========================================================================
+   GLOBAL SMART CITY ICON ENHANCEMENT SYSTEM
+   Professional styling, depth, glow, hover animations & visual consistency
+   ========================================================================== */
+
+/* 1. Global Lucide SVG Transitions & Sizing Consistency */
+svg.lucide,
+.lucide {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.25s ease,
+              stroke 0.2s ease,
+              color 0.2s ease;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* 2. Enhanced Icon Container System (.IconContainer, tone variants) */
+.place-items-center:has(> svg.lucide),
+div[class*="rounded-xl"][class*="shadow-sm"]:has(> svg.lucide) {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              background 0.25s ease,
+              border-color 0.25s ease;
+  border: 1px solid transparent;
+}
+
+.place-items-center:has(> svg.lucide):hover,
+div[class*="rounded-xl"][class*="shadow-sm"]:has(> svg.lucide):hover {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.place-items-center:has(> svg.lucide):hover svg.lucide,
+div[class*="rounded-xl"][class*="shadow-sm"]:has(> svg.lucide):hover svg.lucide {
+  transform: scale(1.08);
+}
+
+/* Tone-specific visual depth */
+.bg-metric-info\/15,
+[class*="bg-metric-info/"] {
+  background: linear-gradient(135deg, rgba(8, 183, 194, 0.16) 0%, rgba(14, 115, 144, 0.08) 100%) !important;
+  border-color: rgba(8, 183, 194, 0.25) !important;
+  color: #08B7C2 !important;
+  box-shadow: 0 2px 8px -2px rgba(8, 183, 194, 0.25);
+}
+.bg-metric-info\/15:hover,
+[class*="bg-metric-info/"]:hover {
+  border-color: rgba(8, 183, 194, 0.45) !important;
+  box-shadow: 0 4px 14px -2px rgba(8, 183, 194, 0.4) !important;
+}
+
+.bg-metric-online\/15,
+[class*="bg-metric-online/"] {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(11, 184, 161, 0.08) 100%) !important;
+  border-color: rgba(16, 185, 129, 0.25) !important;
+  color: #10B981 !important;
+  box-shadow: 0 2px 8px -2px rgba(16, 185, 129, 0.25);
+}
+.bg-metric-online\/15:hover,
+[class*="bg-metric-online/"]:hover {
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  box-shadow: 0 4px 14px -2px rgba(16, 185, 129, 0.4) !important;
+}
+
+.bg-metric-warning\/15,
+[class*="bg-metric-warning/"] {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(217, 119, 6, 0.08) 100%) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+  color: #F59E0B !important;
+  box-shadow: 0 2px 8px -2px rgba(245, 158, 11, 0.25);
+}
+.bg-metric-warning\/15:hover,
+[class*="bg-metric-warning/"]:hover {
+  border-color: rgba(245, 158, 11, 0.45) !important;
+  box-shadow: 0 4px 14px -2px rgba(245, 158, 11, 0.4) !important;
+}
+
+.bg-destructive\/15,
+[class*="bg-destructive/"] {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.15) 0%, rgba(248, 113, 113, 0.08) 100%) !important;
+  border-color: rgba(248, 113, 113, 0.25) !important;
+  color: #F87171 !important;
+  box-shadow: 0 2px 8px -2px rgba(248, 113, 113, 0.2);
+}
+.bg-destructive\/15:hover,
+[class*="bg-destructive/"]:hover {
+  border-color: rgba(248, 113, 113, 0.4) !important;
+  box-shadow: 0 4px 14px -2px rgba(248, 113, 113, 0.3) !important;
+}
+
+.bg-metric-purple\/15,
+[class*="bg-metric-purple/"] {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.16) 0%, rgba(147, 51, 234, 0.08) 100%) !important;
+  border-color: rgba(168, 85, 247, 0.25) !important;
+  color: #A855F7 !important;
+  box-shadow: 0 2px 8px -2px rgba(168, 85, 247, 0.25);
+}
+.bg-metric-purple\/15:hover,
+[class*="bg-metric-purple/"]:hover {
+  border-color: rgba(168, 85, 247, 0.45) !important;
+  box-shadow: 0 4px 14px -2px rgba(168, 85, 247, 0.4) !important;
+}
+
+/* 3. Action Buttons & Icon Buttons across Tables & Cards */
+button.h-8.w-8,
+button.h-7.w-7,
+button[size="icon"] {
+  border-radius: 8px !important;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Edit action icon buttons */
+button:has(> svg.lucide-edit),
+button:has(> svg.lucide-pencil) {
+  color: #0E7390;
+  border: 1px solid transparent;
+}
+button:has(> svg.lucide-edit):hover,
+button:has(> svg.lucide-pencil):hover {
+  background: rgba(8, 183, 194, 0.12) !important;
+  color: #08B7C2 !important;
+  border-color: rgba(8, 183, 194, 0.3) !important;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 2px 8px rgba(8, 183, 194, 0.2);
+}
+.dark button:has(> svg.lucide-edit),
+.dark button:has(> svg.lucide-pencil) {
+  color: #94a3b8;
+}
+.dark button:has(> svg.lucide-edit):hover,
+.dark button:has(> svg.lucide-pencil):hover {
+  background: rgba(8, 183, 194, 0.2) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(8, 183, 194, 0.4) !important;
+}
+
+/* Delete / Trash action icon buttons */
+button:has(> svg.lucide-trash),
+button:has(> svg.lucide-trash-2) {
+  color: #F87171;
+  border: 1px solid transparent;
+}
+button:has(> svg.lucide-trash):hover,
+button:has(> svg.lucide-trash-2):hover {
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: #FB7185 !important;
+  border-color: rgba(248, 113, 113, 0.3) !important;
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 2px 8px rgba(248, 113, 113, 0.18);
+}
+.dark button:has(> svg.lucide-trash):hover,
+.dark button:has(> svg.lucide-trash-2):hover {
+  background: rgba(248, 113, 113, 0.18) !important;
+  color: #FDA4AF !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+/* Copy action icon buttons */
+button:has(> svg.lucide-copy):hover {
+  background: rgba(8, 183, 194, 0.12) !important;
+  color: #08B7C2 !important;
+  transform: scale(1.06);
+}
+
+/* 4. Sidebar Icon Micro-Animations & Contrast */
+aside nav a svg,
+aside button svg {
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+              filter 0.25s ease,
+              color 0.2s ease !important;
+}
+
+aside nav a:hover svg,
+aside button:hover svg {
+  transform: scale(1.12) translateX(2px) !important;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5)) !important;
+}
+
+aside a.active svg,
+aside a.bg-primary svg,
+aside button.active svg,
+aside button.bg-primary svg {
+  transform: scale(1.05);
+  filter: drop-shadow(0 1px 4px rgba(255, 255, 255, 0.4));
+}
+
+/* 5. Floating AI Chat Widget Trigger & Window Icon Styling */
+button.fixed.bottom-6.right-6 {
+  background: linear-gradient(135deg, #0BB8A1 0%, #08B7C2 50%, #015F86 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: 0 6px 20px rgba(8, 183, 194, 0.45), 0 0 0 4px rgba(8, 183, 194, 0.15) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button.fixed.bottom-6.right-6:hover {
+  transform: translateY(-3px) scale(1.06) !important;
+  box-shadow: 0 10px 28px rgba(8, 183, 194, 0.6), 0 0 0 6px rgba(8, 183, 194, 0.25) !important;
+}
+
+button.fixed.bottom-6.right-6 svg {
+  color: #FFFFFF !important;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s ease !important;
+}
+
+button.fixed.bottom-6.right-6:hover svg {
+  transform: scale(1.12) rotate(-5deg) !important;
+}
+
+/* AI Chat Window avatar badge */
+.bg-gradient-primary:has(> svg.lucide-bot-message-square),
+div.rounded-full:has(> svg.lucide-bot-message-square) {
+  background: linear-gradient(135deg, #0BB8A1 0%, #08B7C2 100%) !important;
+  box-shadow: 0 2px 8px rgba(8, 183, 194, 0.35) !important;
+}
+
+/* 6. Form Input & Filter Icons (Search, Filter, Calendar, MapPin) */
+.relative > svg.lucide-search,
+.relative > svg.lucide-filter,
+.relative > svg.lucide-map-pin {
+  color: #0E7390;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.relative:focus-within > svg.lucide-search,
+.relative:focus-within > svg.lucide-filter,
+.relative:focus-within > svg.lucide-map-pin {
+  color: #08B7C2;
+  transform: translateY(-50%) scale(1.1);
+}
+
+.dark .relative > svg.lucide-search,
+.dark .relative > svg.lucide-filter,
+.dark .relative > svg.lucide-map-pin {
+  color: #64748b;
+}
+
+.dark .relative:focus-within > svg.lucide-search,
+.dark .relative:focus-within > svg.lucide-filter,
+.dark .relative:focus-within > svg.lucide-map-pin {
+  color: #38bdf8;
+}
+
+/* 7. Card Header Title Icons */
+.app-card-title svg,
+.app-section-title svg,
+[class*="CardTitle"] svg {
+  color: #08B7C2;
+  vertical-align: text-bottom;
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.card:hover .app-card-title svg,
+.card:hover .app-section-title svg,
+.card:hover [class*="CardTitle"] svg,
+.kpi-card:hover .app-card-title svg,
+.dashboard-card:hover .app-card-title svg {
+  transform: scale(1.12);
+  color: #0BB8A1;
+}
+
+.dark .app-card-title svg,
+.dark .app-section-title svg,
+.dark [class*="CardTitle"] svg {
+  color: #38bdf8;
+}
+
+.dark .card:hover .app-card-title svg,
+.dark .card:hover .app-section-title svg,
+.dark .card:hover [class*="CardTitle"] svg {
+  color: #0BB8A1;
+}
+
+/* 8. Top Header Action Buttons (Sun, Moon, Bell, User, Menu) */
+header button svg.lucide-bell {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease !important;
+}
+
+header button:hover svg.lucide-bell {
+  transform: rotate(15deg) scale(1.15) !important;
+  color: #08B7C2 !important;
+  filter: drop-shadow(0 0 6px rgba(8, 183, 194, 0.5));
+}
+
+header button svg.lucide-sun,
+header button svg.lucide-moon {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease !important;
+}
+
+header button:hover svg.lucide-sun {
+  transform: rotate(90deg) scale(1.2) !important;
+  color: #f59e0b !important;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
+}
+
+header button:hover svg.lucide-moon {
+  transform: rotate(-20deg) scale(1.15) !important;
+  color: #38bdf8 !important;
+  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.5));
+}
+
+header button svg.lucide-user {
+  transition: transform 0.25s ease, color 0.2s ease !important;
+}
+
+header button:hover svg.lucide-user {
+  transform: scale(1.15) translateY(-1px) !important;
+  color: #08B7C2 !important;
+}
+
+header button svg.lucide-menu {
+  transition: transform 0.25s ease !important;
+}
+
+header button:hover svg.lucide-menu {
+  transform: scale(1.15) !important;
+  color: #08B7C2 !important;
+}
+
+/* ==========================================================================
+   PRODUCTION ENTERPRISE SAAS SYSTEM: FORMS, BUTTONS, TABLES & BADGES
+   Consistent spacing, borders, typography, hover/focus states across all pages
+   ========================================================================== */
+
+/* 1. Universal Form Inputs, Select Triggers & Search Bars */
+input[type="text"]:not(.auth-input),
+input[type="email"]:not(.auth-input),
+input[type="password"]:not(.auth-input),
+input[type="number"]:not(.auth-input),
+input[type="search"]:not(.auth-input),
+textarea:not(.auth-input),
+select,
+[role="combobox"] {
+  border-radius: 9px !important;
+  border: 1px solid #CBD5E1 !important;
+  background-color: #FFFFFF !important;
+  color: #0F172A !important;
+  font-size: 13.5px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+input:focus:not(.auth-input),
+textarea:focus:not(.auth-input),
+select:focus,
+[role="combobox"]:focus,
+[role="combobox"][data-state="open"] {
+  border-color: #0E7390 !important;
+  box-shadow: 0 0 0 3px rgba(14, 115, 144, 0.22) !important;
+  outline: none !important;
+}
+
+.dark input[type="text"]:not(.auth-input),
+.dark input[type="email"]:not(.auth-input),
+.dark input[type="password"]:not(.auth-input),
+.dark input[type="number"]:not(.auth-input),
+.dark input[type="search"]:not(.auth-input),
+.dark textarea:not(.auth-input),
+.dark select,
+.dark [role="combobox"] {
+  background-color: #0b1324 !important;
+  border-color: #334155 !important;
+  color: #F1F5F9 !important;
+}
+
+.dark input:focus:not(.auth-input),
+.dark textarea:focus:not(.auth-input),
+.dark select:focus,
+.dark [role="combobox"]:focus,
+.dark [role="combobox"][data-state="open"] {
+  border-color: #0E7390 !important;
+  box-shadow: 0 0 0 3px rgba(14, 115, 144, 0.35) !important;
+}
+
+/* 2. Universal Buttons (Primary, Outline, Ghost, Danger) */
+button.bg-primary,
+button[type="submit"]:not(.bg-transparent):not(.border) {
+  background: #0E7390 !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+  border-radius: 9px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 2px 8px rgba(14, 115, 144, 0.28) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button.bg-primary:hover,
+button[type="submit"]:not(.bg-transparent):not(.border):hover {
+  background: #0c627b !important;
+  filter: brightness(1.05) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 14px rgba(14, 115, 144, 0.38) !important;
+}
+
+button.bg-primary:active,
+button[type="submit"]:not(.bg-transparent):not(.border):active {
+  transform: translateY(0) !important;
+  box-shadow: 0 2px 6px rgba(8, 183, 194, 0.3) !important;
+}
+
+/* 3. Universal Data Tables */
+.rounded-md.border:has(table),
+.rounded-lg.border:has(table),
+div:has(> table) {
+  border: 1px solid rgba(8, 166, 195, 0.18) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 8px -2px rgba(8, 183, 194, 0.06) !important;
+}
+
+.dark .rounded-md.border:has(table),
+.dark .rounded-lg.border:has(table),
+.dark div:has(> table) {
+  background: #1e293b !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 4px 18px -2px rgba(0, 0, 0, 0.5) !important;
+}
+
+table thead tr {
+  background-color: rgba(8, 183, 194, 0.06) !important;
+  border-bottom: 1.5px solid rgba(8, 166, 195, 0.2) !important;
+}
+
+.dark table thead tr {
+  background-color: rgba(15, 23, 42, 0.85) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+table th {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #0E7390 !important;
+  padding: 11px 16px !important;
+  white-space: nowrap !important;
+}
+
+.dark table th {
+  color: #38bdf8 !important;
+}
+
+table tbody tr {
+  border-bottom: 1px solid rgba(8, 166, 195, 0.1) !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.dark table tbody tr {
+  border-bottom-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+table tbody tr:hover {
+  background-color: rgba(8, 183, 194, 0.04) !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: rgba(8, 183, 194, 0.08) !important;
+}
+
+table td {
+  padding: 11px 16px !important;
+  font-size: 13.5px !important;
+  color: #334155 !important;
+  vertical-align: middle !important;
+}
+
+.dark table td {
+  color: #e2e8f0 !important;
+}
+
+/* 4. Universal Status Badges */
+.badge-online,
+.status-badge-online,
+.badge-success,
+.badge.bg-green-500,
+.badge.bg-emerald-500 {
+  background: rgba(16, 185, 129, 0.12) !important;
+  color: #059669 !important;
+  border: 1px solid rgba(16, 185, 129, 0.3) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+}
+
+.dark .badge-online,
+.dark .status-badge-online,
+.dark .badge-success,
+.dark .badge.bg-green-500,
+.dark .badge.bg-emerald-500 {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #34d399 !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+}
+
+.badge-warning,
+.status-badge-warning,
+.badge.bg-yellow-500,
+.badge.bg-amber-500 {
+  background: rgba(245, 158, 11, 0.12) !important;
+  color: #d97706 !important;
+  border: 1px solid rgba(245, 158, 11, 0.3) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+}
+
+.dark .badge-warning,
+.dark .status-badge-warning,
+.dark .badge.bg-yellow-500,
+.dark .badge.bg-amber-500 {
+  background: rgba(245, 158, 11, 0.22) !important;
+  color: #fbbf24 !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+.badge-offline,
+.status-badge-offline,
+.badge-danger,
+.badge-critical,
+.badge.bg-red-500 {
+  background: rgba(248, 113, 113, 0.12) !important;
+  color: #F87171 !important;
+  border: 1px solid rgba(248, 113, 113, 0.3) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+}
+
+.dark .badge-offline,
+.dark .status-badge-offline,
+.dark .badge-danger,
+.dark .badge-critical,
+.dark .badge.bg-red-500 {
+  background: rgba(248, 113, 113, 0.18) !important;
+  color: #FDA4AF !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+
+.badge-info,
+.status-badge-info,
+.badge.bg-cyan-500,
+.badge.bg-blue-500 {
+  background: rgba(8, 183, 194, 0.12) !important;
+  color: #0E7390 !important;
+  border: 1px solid rgba(8, 166, 195, 0.3) !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+  border-radius: 9999px !important;
+  padding: 2px 9px !important;
+}
+
+.dark .badge-info,
+.dark .status-badge-info,
+.dark .badge.bg-cyan-500,
+.dark .badge.bg-blue-500 {
+  background: rgba(8, 183, 194, 0.22) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(8, 183, 194, 0.45) !important;
+}
+
+/* 5. Clean Custom Thin Scrollbars */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(8, 183, 194, 0.25) !important;
+  border-radius: 9999px !important;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(8, 183, 194, 0.48) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18) !important;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(8, 183, 194, 0.4) !important;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   6. Premium Glossy Glass-Style 3D Icons
+   - Transparent glass material aesthetic
+   - Smooth reflective specular top highlights
+   - Subtle inner reflections and crisp edges
+   - Soft cyan rim lighting (#08B7C2 / #2DD4BF)
+   - Realistic physical depth
+   - Strictly NO circular background, NO badge, NO container, NO filled background
+───────────────────────────────────────────────────────────────────────────── */
+.glass-icon-3d {
+  stroke: currentColor !important;
+  fill: none !important;
+  stroke-width: 2.2 !important;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 -0.7px 0.35px rgba(255, 255, 255, 0.9))
+          drop-shadow(0 0 1.2px rgba(8, 183, 194, 0.4))
+          drop-shadow(0 1.5px 1.5px rgba(8, 51, 68, 0.28));
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), filter 0.22s ease;
+  overflow: visible !important;
+}
+
+.dark .glass-icon-3d {
+  stroke: currentColor !important;
+  fill: none !important;
+  filter: none !important;
+  stroke-width: 2 !important;
+}
+
+.group:hover .glass-icon-3d {
+  transform: translateY(-1px) scale(1.06);
+}
+
+
