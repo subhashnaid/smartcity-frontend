@@ -71,10 +71,11 @@ const SmartSystemFilter = ({
 
     const loadCities = async () => {
       try {
-        const response = await apiFetch(`${apiBaseUrl}/cities`);
+        const response = await apiFetch(`${apiBaseUrl}/filters`);
         if (!response.ok) throw new Error('Failed to fetch cities');
         const data = await response.json();
-        const list: string[] = Array.isArray(data) && data.length > 0 ? data : Object.keys(FALLBACK_CITIES);
+        const rawCities = Array.isArray(data) ? data : data?.cities;
+        const list: string[] = Array.isArray(rawCities) && rawCities.length > 0 ? rawCities : Object.keys(FALLBACK_CITIES);
         if (initialCity && !list.includes(initialCity)) {
           list.unshift(initialCity);
         }
@@ -102,15 +103,16 @@ const SmartSystemFilter = ({
       try {
         const params = new URLSearchParams({ city: activeCity });
         if (includeAllWards) params.set('include_all_wards', 'true');
-        const response = await apiFetch(`${apiBaseUrl}/areas?${params.toString()}`);
+        const response = await apiFetch(`${apiBaseUrl}/filters?${params.toString()}`);
         if (!response.ok) throw new Error('Failed to fetch areas');
         const data = await response.json();
-        let list: string[] = Array.isArray(data) ? data : [];
+        const rawAreas = Array.isArray(data) ? data : data?.areas;
+        let list: string[] = Array.isArray(rawAreas) ? rawAreas : [];
 
-        // Fallback to /wards/names if includeAllWards is requested for Mangalagiri-Tadepalli and backend returns partial list
+        // Fallback to /wards?format=names if includeAllWards is requested for Mangalagiri-Tadepalli and backend returns partial list
         if (includeAllWards && activeCity.toLowerCase() === 'mangalagiri-tadepalli' && list.length < 20) {
           try {
-            const wardsRes = await apiFetch(`${BASE_URL}/wards/names`);
+            const wardsRes = await apiFetch(`${BASE_URL}/wards?format=names`);
             if (wardsRes.ok) {
               const wardNames = await wardsRes.json();
               if (Array.isArray(wardNames) && wardNames.length > 0) {

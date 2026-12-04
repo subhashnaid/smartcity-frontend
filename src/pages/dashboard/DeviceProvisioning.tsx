@@ -41,10 +41,10 @@ type DeviceType = 'water_tank' | 'dustbin' | 'drainage' | 'parking';
 type FlowMode = 'create' | 'update' | null;
 
 const DEVICE_TYPE_CONFIG: Record<DeviceType, { label: string; icon: React.ElementType; apiBase: string }> = {
-  water_tank: { label: 'Water Tank', icon: Droplets, apiBase: `${TANKS_BASE_URL}/water-tanks` },
-  dustbin: { label: 'Dustbin', icon: Trash2, apiBase: `${DUSTBINS_BASE_URL}/dustbins` },
-  drainage: { label: 'Drainage', icon: DrainageIcon, apiBase: `${DRAINAGE_BASE_URL}/drainages` },
-  parking: { label: 'Parking Slot', icon: Car, apiBase: `${PARKING_BASE_URL}/parking` },
+  water_tank: { label: 'Water Tank', icon: Droplets, apiBase: `${TANKS_BASE_URL}/devices/water-tanks` },
+  dustbin: { label: 'Dustbin', icon: Trash2, apiBase: `${DUSTBINS_BASE_URL}/devices/dustbins` },
+  drainage: { label: 'Drainage', icon: DrainageIcon, apiBase: `${DRAINAGE_BASE_URL}/devices/drainages` },
+  parking: { label: 'Parking Slot', icon: Car, apiBase: `${PARKING_BASE_URL}/devices/parking` },
 };
 
 // Both create and update flows visit all 4 steps — update needs Channel
@@ -367,10 +367,10 @@ const DeviceProvisioning = () => {
   }, [step, apiBase, mode]);
 
   // --- Step 3: city/area/zone lookups (zone only used for parking) ---
-  const citiesUrl = step === 3 && apiBase ? `${apiBase}/cities` : null;
-  const areasUrl = step === 3 && apiBase && formData.city ? `${apiBase}/areas?city=${encodeURIComponent(formData.city)}` : null;
+  const citiesUrl = step === 3 && apiBase ? `${apiBase}/filters` : null;
+  const areasUrl = step === 3 && apiBase && formData.city ? `${apiBase}/filters?city=${encodeURIComponent(formData.city)}` : null;
   const zonesUrl = step === 3 && deviceType === 'parking' && formData.city && formData.area
-    ? `${apiBase}/zones?city=${encodeURIComponent(formData.city)}&area=${encodeURIComponent(formData.area)}` : null;
+    ? `${apiBase}/filters?city=${encodeURIComponent(formData.city)}&area=${encodeURIComponent(formData.area)}` : null;
   const cities = useLookupList(citiesUrl);
   const areas = useLookupList(areasUrl);
   const zones = useLookupList(zonesUrl);

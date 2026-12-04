@@ -19,4 +19,8 @@ export const DRAINAGE_BASE_URL = BASE_URL;
 export const SEWERAGE_BASE_URL = BASE_URL;
 export const GATEWAYS_BASE_URL = BASE_URL;
 
+export const YEARLY_FORECASTING_URL =
+  (import.meta.env?.VITE_YEARLY_FORECASTING_URL as string | undefined)?.trim().replace(/\/+$/, '') ||
+  "http://localhost:5174";
+
 

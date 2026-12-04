@@ -116,7 +116,7 @@ interface FrontendDrainageData {
 
 // --- 2. API Configuration and Mappers ---
 
-const API_BASE_URL = `${DRAINAGE_BASE_URL}/drainages`;
+const API_BASE_URL = `${DRAINAGE_BASE_URL}/devices/drainages`;
 
 const getStatusByLevel = (level: number, critical: number): 'critical' | 'high' | 'normal' | 'low' => {
   if (level >= critical) return 'critical';
@@ -420,7 +420,7 @@ const DrainageMonitoring = () => {
           <SmartSystemFilter
             type="both"
             onFilterChange={handleFilterChange}
-            apiBaseUrl={`${DRAINAGE_BASE_URL}/drainages`}
+            apiBaseUrl={`${DRAINAGE_BASE_URL}/devices/drainages`}
             initialCity={navState?.selectedCity}
             initialArea={navState?.selectedArea}
           />

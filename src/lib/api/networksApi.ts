@@ -1,136 +1,145 @@
 import { apiFetch } from '@/lib/auth';
 import { GATEWAYS_BASE_URL } from '@/helper/base_url';
 
-const API_BASE = `${GATEWAYS_BASE_URL}/loriot/gateways`;
+const MQTT_STATUS_URL = `${GATEWAYS_BASE_URL}/mqtt/status`;
+
+let cachedStatus: { expiresAt: number; promise: Promise<{ status: number; ok: boolean; body: any }> } | null = null;
+
+async function fetchMqttStatusCached(): Promise<{ status: number; ok: boolean; body: any }> {
+  const now = Date.now();
+  if (cachedStatus && cachedStatus.expiresAt > now) {
+    return cachedStatus.promise;
+  }
+  const promise = (async () => {
+    const res = await apiFetch(MQTT_STATUS_URL);
+    let body: any = {};
+    try {
+      body = await res.json();
+    } catch {
+      body = {};
+    }
+    return { status: res.status, ok: res.ok, body };
+  })();
+  cachedStatus = { expiresAt: now + 2000, promise };
+  promise.catch(() => {
+    cachedStatus = null;
+  });
+  return promise;
+}
+
+function jsonResponse(payload: any, status = 200): Response {
+  return new Response(JSON.stringify(payload), {
+    status,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+function unsupportedResponse(detail = 'Managed via HiveMQ Cloud MQTT broker configuration.'): Response {
+  return jsonResponse({ detail }, 501);
+}
 
 export async function getUser(): Promise<Response> {
-  return apiFetch(`${API_BASE}/user`);
+  const res = await fetchMqttStatusCached();
+  return jsonResponse(res.ok ? res.body.user ?? {} : res.body, res.status);
 }
 
 export async function getNetworks(): Promise<Response> {
-  return apiFetch(`${API_BASE}/networks`);
+  const res = await fetchMqttStatusCached();
+  return jsonResponse(res.ok ? res.body.networks ?? [] : res.body, res.status);
 }
 
-export async function getNetworksWithPagination(perPage: number): Promise<Response> {
-  return apiFetch(`${API_BASE}/networks?per_page=${perPage}`);
+export async function getNetworksWithPagination(_perPage: number): Promise<Response> {
+  return getNetworks();
 }
 
-export async function createNetwork(data: any): Promise<Response> {
-  return apiFetch(`${API_BASE}/network`, {
-    method: 'POST',
-    body: JSON.stringify(data),
-  });
+export async function createNetwork(_data: any): Promise<Response> {
+  return unsupportedResponse('Network creation is disabled — system uses HiveMQ Cloud MQTT.');
 }
 
-export async function deleteNetwork(id: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}`, {
-    method: 'DELETE',
-  });
+export async function deleteNetwork(_id: string): Promise<Response> {
+  return unsupportedResponse('Network deletion is disabled — system uses HiveMQ Cloud MQTT.');
 }
 
 export async function getNetwork(id: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}`);
+  const res = await fetchMqttStatusCached();
+  if (!res.ok) return jsonResponse(res.body, res.status);
+  const net = (res.body.networks ?? []).find((n: any) => n._id === id || n.hexId === id) ?? res.body.networks?.[0] ?? {};
+  return jsonResponse(net, 200);
 }
 
-export async function getNetworkGateways(id: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}/gateways`);
+export async function getNetworkGateways(_id: string): Promise<Response> {
+  const res = await fetchMqttStatusCached();
+  return jsonResponse(res.ok ? res.body.gateways ?? [] : res.body, res.status);
 }
 
-export async function deleteGateway(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}`, {
-    method: 'DELETE',
-  });
+export async function deleteGateway(_eui: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function transferGateways(networkId: string, gweuis: string[], destinationNwkHexId: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${networkId}/transfer-gateways`, {
-    method: 'POST',
-    body: JSON.stringify({ gweuis, destinationNwkHexId }),
-  });
+export async function transferGateways(_networkId: string, _gweuis: string[], _destinationNwkHexId: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function updateNetworkName(id: string, name: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}/name`, {
-    method: 'PUT',
-    body: JSON.stringify({ name }),
-  });
+export async function updateNetworkName(_id: string, _name: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function updateNetworkLocation(id: string, address: string, city: string, country: string, zip: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}/location`, {
-    method: 'PUT',
-    body: JSON.stringify({ address, city, country, zip }),
-  });
+export async function updateNetworkLocation(_id: string, _address: string, _city: string, _country: string, _zip: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function updateNetworkVisibility(id: string, visibility: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${id}/visibility`, {
-    method: 'PUT',
-    body: JSON.stringify({ visibility }),
-  });
+export async function updateNetworkVisibility(_id: string, _visibility: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function createGateway(networkId: string, data: any): Promise<Response> {
-  return apiFetch(`${API_BASE}/network/${networkId}/gateways`, {
-    method: 'POST',
-    body: JSON.stringify(data),
-  });
+export async function createGateway(_networkId: string, _data: any): Promise<Response> {
+  return unsupportedResponse();
 }
 
 export async function getGateway(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}`);
+  const res = await fetchMqttStatusCached();
+  if (!res.ok) return jsonResponse(res.body, res.status);
+  const gw = (res.body.gateways ?? []).find((g: any) => g._id === eui) ?? res.body.gateways?.[0] ?? {};
+  return jsonResponse(gw, 200);
 }
 
-export async function getGatewayAntennas(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/antennas`);
+export async function getGatewayAntennas(_eui: string): Promise<Response> {
+  return jsonResponse([], 200);
 }
 
 export async function getRegions(): Promise<Response> {
-  return apiFetch(`${API_BASE}/regions`);
+  const res = await fetchMqttStatusCached();
+  return jsonResponse(res.ok ? res.body.regions ?? [] : res.body, res.status);
 }
 
-export async function updateGatewayRegion(eui: string, region: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/region`, {
-    method: 'PUT',
-    body: JSON.stringify({ region }),
-  });
+export async function updateGatewayRegion(_eui: string, _region: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function updateGatewayIgnoreData(eui: string, ignore: boolean): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/ignore-data`, {
-    method: 'POST',
-    body: JSON.stringify({ ignore }),
-  });
+export async function updateGatewayIgnoreData(_eui: string, _ignore: boolean): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function updateGatewayTxGain(eui: string, antennaId: number, txgain: number): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/antennas/${antennaId}`, {
-    method: 'PATCH',
-    body: JSON.stringify({ txgain }),
-  });
+export async function updateGatewayTxGain(_eui: string, _antennaId: number, _txgain: number): Promise<Response> {
+  return unsupportedResponse();
 }
 
 export async function getCaCertificate(): Promise<Response> {
-  return apiFetch(`${API_BASE}/pki/cacertificate`);
+  return jsonResponse({ certificate: 'TLS managed via HiveMQ Cloud CA' }, 200);
 }
 
-export async function getGatewayCertificate(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/pki/certificate`);
+export async function getGatewayCertificate(_eui: string): Promise<Response> {
+  return jsonResponse({}, 200);
 }
 
-export async function getGatewayPkiInfo(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/pki/info`);
+export async function getGatewayPkiInfo(_eui: string): Promise<Response> {
+  return jsonResponse({}, 200);
 }
 
-export async function generateGatewayCertificate(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/pki/certificate`, {
-    method: 'PUT',
-    body: JSON.stringify({}),
-  });
+export async function generateGatewayCertificate(_eui: string): Promise<Response> {
+  return unsupportedResponse();
 }
 
-export async function revokeGatewayCertificate(eui: string): Promise<Response> {
-  return apiFetch(`${API_BASE}/gateway/${eui}/pki/certificate`, {
-    method: 'DELETE',
-  });
+export async function revokeGatewayCertificate(_eui: string): Promise<Response> {
+  return unsupportedResponse();
 }

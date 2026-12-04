@@ -8,7 +8,7 @@ export function subscribeToSmartBinsArea<T>(
   offset: number,
   callbacks: WsCallbacks<T>
 ) {
-  const wsUrl = DUSTBINS_BASE_URL.replace('http', 'ws') + '/dustbins/ws/dashboard/by-area';
+  const wsUrl = DUSTBINS_BASE_URL.replace('http', 'ws') + '/ws/devices/dustbins/by-area';
   const manager = new WsManager<T>(wsUrl, callbacks, {
     initialPayload: { city, area, limit, offset },
     reconnect: false

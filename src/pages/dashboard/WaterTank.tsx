@@ -124,7 +124,7 @@ interface FrontendTankData {
 
 // --- 2. API Configuration and Mappers ---
 
-const API_BASE_URL = `${TANKS_BASE_URL}/water-tanks`;
+const API_BASE_URL = `${TANKS_BASE_URL}/devices/water-tanks`;
 
 const mapBackendToFrontend = (tank: WaterTankDashboard): FrontendTankData => {
   // ─────────────────────────────────────────────────────────────────────────
@@ -427,7 +427,7 @@ const WaterTank = () => {
             <SmartSystemFilter
               type="both"
               onFilterChange={handleFilterChange}
-              apiBaseUrl={`${TANKS_BASE_URL}/water-tanks`}
+              apiBaseUrl={`${TANKS_BASE_URL}/devices/water-tanks`}
               initialCity={navState?.selectedCity}
               initialArea={navState?.selectedArea}
             />

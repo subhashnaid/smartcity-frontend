@@ -5,12 +5,9 @@ import {
   batchUploadWg03ComplaintsCsv,
   createWg03Complaint,
   fetchWg03Alerts,
-  fetchWg03Categories,
   fetchWg03ComplaintActions,
   fetchWg03Complaints,
-  fetchWg03Hotspots,
-  fetchWg03Kpis,
-  fetchWg03Trends,
+  fetchWg03Overview,
   fetchWg03WardCorrelation,
   patchWg03Complaint,
   resolveWg03Alert,
@@ -26,6 +23,13 @@ const POLL_MS = 60_000;
 
 export const WG03_QUERY_KEYS = {
   all: ['wg03'] as const,
+  overview: (
+    granularity = 'day',
+    wardNo?: number,
+    category?: string,
+    from?: string,
+    to?: string
+  ) => ['wg03', 'overview', granularity, wardNo ?? 'all', category ?? 'all', from ?? '', to ?? ''] as const,
   kpis: () => ['wg03', 'kpis'] as const,
   categories: () => ['wg03', 'categories'] as const,
   hotspots: (wardNo?: number) => ['wg03', 'hotspots', wardNo ?? 'all'] as const,
@@ -44,33 +48,43 @@ export const WG03_QUERY_KEYS = {
   correlation: (wardNo: number, days: number) => ['wg03', 'correlation', wardNo, days] as const,
 } as const;
 
-export function useWg03Categories() {
+function useWg03BaseOverview() {
   return useQuery({
-    queryKey: WG03_QUERY_KEYS.categories(),
-    queryFn: fetchWg03Categories,
-    staleTime: 300_000,
+    queryKey: WG03_QUERY_KEYS.overview('day'),
+    queryFn: () => fetchWg03Overview({ granularity: 'day' }),
+    staleTime: 30_000,
+    refetchInterval: POLL_MS,
     retry: 1,
   });
+}
+
+export function useWg03Categories() {
+  const query = useWg03BaseOverview();
+  return {
+    ...query,
+    data: query.data?.categories,
+  };
 }
 
 export function useWg03Kpis() {
-  return useQuery({
-    queryKey: WG03_QUERY_KEYS.kpis(),
-    queryFn: () => fetchWg03Kpis(),
-    staleTime: 30_000,
-    refetchInterval: POLL_MS,
-    retry: 1,
-  });
+  const query = useWg03BaseOverview();
+  return {
+    ...query,
+    data: query.data?.kpis,
+  };
 }
 
 export function useWg03Hotspots(wardNo?: number) {
-  return useQuery({
-    queryKey: WG03_QUERY_KEYS.hotspots(wardNo),
-    queryFn: () => fetchWg03Hotspots(wardNo),
-    staleTime: 30_000,
-    refetchInterval: POLL_MS,
-    retry: 1,
-  });
+  const query = useWg03BaseOverview();
+  const hotspots = query.data?.hotspots;
+  return {
+    ...query,
+    data: hotspots
+      ? wardNo
+        ? hotspots.filter((h) => h.ward_no === wardNo)
+        : hotspots
+      : undefined,
+  };
 }
 
 export function useWg03Trends(
@@ -80,13 +94,17 @@ export function useWg03Trends(
   from?: string,
   to?: string
 ) {
-  return useQuery({
-    queryKey: WG03_QUERY_KEYS.trends(granularity, wardNo, category, from, to),
-    queryFn: () => fetchWg03Trends({ granularity, wardNo, category, from, to }),
+  const query = useQuery({
+    queryKey: WG03_QUERY_KEYS.overview(granularity, wardNo, category, from, to),
+    queryFn: () => fetchWg03Overview({ granularity, wardNo, category, from, to }),
     staleTime: 30_000,
     refetchInterval: POLL_MS,
     retry: 1,
   });
+  return {
+    ...query,
+    data: query.data?.trends,
+  };
 }
 
 export function useWg03Complaints(

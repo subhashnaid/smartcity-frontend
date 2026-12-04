@@ -1,55 +1,66 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import {
-  fetchWg01Kpis,
-  fetchWg01Tanks,
+  fetchWg01Overview,
   fetchWg01WardGeoJson,
   fetchWg01WardHourly,
-  fetchWg01Wards,
 } from '@/lib/api/wg01Api';
 import { computeWardAvailability, enrichTankCalculations } from '@/utils/wg01Calculations';
 import { WG01_QUERY_KEYS } from '@/utils/wg01Constants';
 
-export function useWg01Kpis(date?: string) {
+function useWg01Overview(date?: string) {
   return useQuery({
-    queryKey: WG01_QUERY_KEYS.kpis(date),
-    queryFn: () => fetchWg01Kpis(date),
+    queryKey: ['wg01', 'overview', date ?? 'latest'] as const,
+    queryFn: () => fetchWg01Overview(date),
     staleTime: 60_000,
     retry: 1,
   });
+}
+
+export function useWg01Kpis(date?: string) {
+  const query = useWg01Overview(date);
+  return {
+    ...query,
+    data: query.data?.kpis,
+  };
 }
 
 export function useWg01Tanks() {
-  const query = useQuery({
-    queryKey: WG01_QUERY_KEYS.tanks(),
-    queryFn: fetchWg01Tanks,
-    staleTime: 60_000,
-    retry: 1,
-  });
+  const query = useWg01Overview();
+  const tanks = query.data?.tanks;
 
   const calculatedTanks = useMemo(
-    () => (query.data ? query.data.map(enrichTankCalculations) : []),
-    [query.data]
+    () => (tanks ? tanks.map(enrichTankCalculations) : []),
+    [tanks]
   );
 
-  return { ...query, calculatedTanks };
+  return {
+    ...query,
+    data: tanks,
+    calculatedTanks,
+  };
 }
 
 export function useWg01Wards() {
-  const wardsQuery = useQuery({
-    queryKey: WG01_QUERY_KEYS.wards(),
-    queryFn: fetchWg01Wards,
-    staleTime: 300_000,
-    retry: 1,
-  });
-  const { calculatedTanks } = useWg01Tanks();
+  const query = useWg01Overview();
+  const wards = query.data?.wards;
+  const tanks = query.data?.tanks;
 
-  const wardAvailability = useMemo(
-    () => (wardsQuery.data ? computeWardAvailability(wardsQuery.data, calculatedTanks) : []),
-    [wardsQuery.data, calculatedTanks]
+  const calculatedTanks = useMemo(
+    () => (tanks ? tanks.map(enrichTankCalculations) : []),
+    [tanks]
   );
 
-  return { ...wardsQuery, wardAvailability };
+  const wardAvailability = useMemo(
+    () => (wards ? computeWardAvailability(wards, calculatedTanks) : []),
+    [wards, calculatedTanks]
+  );
+
+  return {
+    ...query,
+    data: wards,
+    wardAvailability,
+  };
 }
 
 export function useWg01WardHourly(wardNo: number | null, date: string) {

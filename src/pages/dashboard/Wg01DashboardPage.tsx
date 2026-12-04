@@ -1,8 +1,7 @@
 import React, { useMemo, useState } from 'react';
-import { Building2, Clock, Droplets, Gauge, Info, Radio, RefreshCw } from 'lucide-react';
+import { Clock, Droplets, Gauge, Info, Radio } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import GlassIconDefs from '@/components/common/GlassIconDefs';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -11,7 +10,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SkeletonLoader } from '@/components/ui/SkeletonLoader';
@@ -31,7 +29,6 @@ import {
   Wg01KpiCard,
 } from '@/components/ProvenanceBadge';
 import { TankMonitoringGrid } from '@/components/TankMonitoringGrid';
-import { WardAvailabilityTable } from '@/components/WardAvailabilityTable';
 import { WardHourlyPanel } from '@/components/WardHourlyPanel';
 
 const Wg01DashboardPage: React.FC = () => {
@@ -132,16 +129,6 @@ const Wg01DashboardPage: React.FC = () => {
               className={`w-[148px] h-8 sm:h-9 text-xs ${WG01_FILTER_INPUT_CLASS}`}
               aria-label="Select monitoring date"
             />
-
-            <Button
-              size="sm"
-              variant="outline"
-              className={`h-8 sm:h-9 text-xs gap-1.5 ${WG01_FILTER_INPUT_CLASS}`}
-              onClick={refreshAll}
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>Refresh</span>
-            </Button>
           </div>
         </div>
 
@@ -270,56 +257,43 @@ const Wg01DashboardPage: React.FC = () => {
 
             <div className={WG01_PANEL_CARD_CLASS}>
               <div className={WG01_PANEL_HEADER_CLASS}>
-                <h2 className={WG01_SECTION_TITLE_CLASS}>Ward &amp; Reservoir Service Levels</h2>
+                <h2 className={`${WG01_SECTION_TITLE_CLASS} flex items-center gap-2`}>
+                  <Clock className="h-4 w-4 text-[#08B7C2]" />
+                  <span>Hourly Supply</span>
+                </h2>
                 <p className="text-xs text-slate-500 dark:text-[#94A3B8] pl-3.5 mt-0.5">
-                  Explore hourly ward delivery, compare all 64 MTMC wards, or inspect live reservoir sensors.
+                  Hourly water delivery and supply schedule for Ward {effectiveWardNo}
+                  {selectedWard?.ward_name ? ` · ${selectedWard.ward_name}` : ''} on {activeDate}.
                 </p>
               </div>
-
               <div className="p-4 sm:p-5">
-                <Tabs defaultValue="hourly" className="w-full">
-                  <TabsList className="grid w-full sm:w-auto sm:inline-grid grid-cols-3 bg-slate-100 dark:bg-[#071F3B] mb-4">
-                    <TabsTrigger value="hourly" className="gap-1.5 text-xs sm:text-sm cursor-pointer">
-                      <Clock className="h-3.5 w-3.5" />
-                      Hourly Supply
-                    </TabsTrigger>
-                    <TabsTrigger value="wards" className="gap-1.5 text-xs sm:text-sm cursor-pointer">
-                      <Building2 className="h-3.5 w-3.5" />
-                      All Wards ({wardsQuery.wardAvailability.length})
-                    </TabsTrigger>
-                    <TabsTrigger value="reservoirs" className="gap-1.5 text-xs sm:text-sm cursor-pointer">
-                      <Droplets className="h-3.5 w-3.5" />
-                      Reservoirs ({tanksQuery.calculatedTanks.length})
-                    </TabsTrigger>
-                  </TabsList>
+                <WardHourlyPanel
+                  ward={selectedWard}
+                  date={activeDate}
+                  rows={wardHourlyQuery.data ?? []}
+                  isLoading={wardHourlyQuery.isLoading}
+                  isError={wardHourlyQuery.isError}
+                  onRetry={() => void wardHourlyQuery.refetch()}
+                />
+              </div>
+            </div>
 
-                  <TabsContent value="hourly" className="mt-0">
-                    <WardHourlyPanel
-                      ward={selectedWard}
-                      date={activeDate}
-                      rows={wardHourlyQuery.data ?? []}
-                      isLoading={wardHourlyQuery.isLoading}
-                      isError={wardHourlyQuery.isError}
-                      onRetry={() => void wardHourlyQuery.refetch()}
-                    />
-                  </TabsContent>
-
-                  <TabsContent value="wards" className="mt-0">
-                    <WardAvailabilityTable
-                      wards={wardsQuery.wardAvailability}
-                      selectedWardNo={effectiveWardNo}
-                      onSelectWard={(wardNo) => handleSelectWard(wardNo)}
-                    />
-                  </TabsContent>
-
-                  <TabsContent value="reservoirs" className="mt-0">
-                    <TankMonitoringGrid
-                      tanks={tanksQuery.calculatedTanks}
-                      selectedTankId={effectiveTankId}
-                      onSelectTank={() => {}}
-                    />
-                  </TabsContent>
-                </Tabs>
+            <div className={WG01_PANEL_CARD_CLASS}>
+              <div className={WG01_PANEL_HEADER_CLASS}>
+                <h2 className={`${WG01_SECTION_TITLE_CLASS} flex items-center gap-2`}>
+                  <Droplets className="h-4 w-4 text-[#08B7C2]" />
+                  <span>Reservoirs ({tanksQuery.calculatedTanks.length})</span>
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-[#94A3B8] pl-3.5 mt-0.5">
+                  Live telemetry and storage levels for feeding reservoirs.
+                </p>
+              </div>
+              <div className="p-4 sm:p-5">
+                <TankMonitoringGrid
+                  tanks={tanksQuery.calculatedTanks}
+                  selectedTankId={effectiveTankId}
+                  onSelectTank={() => {}}
+                />
               </div>
             </div>
           </>

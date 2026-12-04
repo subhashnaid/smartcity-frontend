@@ -83,10 +83,10 @@ const Auth = () => {
     e.preventDefault();
     setLoading(true);
     try {
-      const res = await fetch(`${BASE_URL}/users/forgot-password`, {
+      const res = await fetch(`${BASE_URL}/users/password-reset`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: forgotEmail }),
+        body: JSON.stringify({ action: 'forgot', email: forgotEmail }),
       });
       if (!res.ok) {
         const err = await res.json();

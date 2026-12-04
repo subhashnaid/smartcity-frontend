@@ -201,9 +201,9 @@ export function WaterTankDialog({ trigger, mode, tankData, onSubmit, onSendDownl
   };
 
   const [formData, setFormData] = useState<TankFormState>(extractInitialState());
-  const citiesUrl = open ? `${TANKS_BASE_URL}/water-tanks/cities` : null;
+  const citiesUrl = open ? `${TANKS_BASE_URL}/devices/water-tanks/filters` : null;
   const areasUrl = open && formData.city
-    ? `${TANKS_BASE_URL}/water-tanks/areas?city=${encodeURIComponent(formData.city)}`
+    ? `${TANKS_BASE_URL}/devices/water-tanks/filters?city=${encodeURIComponent(formData.city)}`
     : null;
   const cities = useLookupList(citiesUrl);
   const areas = useLookupList(areasUrl);

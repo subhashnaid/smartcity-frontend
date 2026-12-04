@@ -189,9 +189,9 @@ export function DrainageDialog({ trigger, mode, drainData, onSubmit, onSendDownl
   };
 
   const [formData, setFormData] = useState<DrainageFormState>(extractInitialState());
-  const citiesUrl = open ? `${DRAINAGE_BASE_URL}/drainages/cities` : null;
+  const citiesUrl = open ? `${DRAINAGE_BASE_URL}/devices/drainages/filters` : null;
   const areasUrl = open && formData.city
-    ? `${DRAINAGE_BASE_URL}/drainages/areas?city=${encodeURIComponent(formData.city)}`
+    ? `${DRAINAGE_BASE_URL}/devices/drainages/filters?city=${encodeURIComponent(formData.city)}`
     : null;
   const cities = useLookupList(citiesUrl);
   const areas = useLookupList(areasUrl);

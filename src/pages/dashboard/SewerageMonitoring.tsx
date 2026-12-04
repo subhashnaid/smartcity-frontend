@@ -240,7 +240,7 @@ const SewerageMonitoring: React.FC = () => {
 
   useEffect(() => {
     let cancelled = false;
-    apiFetch(`${BASE_URL}/wards`)
+    apiFetch(`${BASE_URL}/wards?format=full`)
       .then((res) => (res.ok ? res.json() : []))
       .then((rows) => {
         if (!cancelled && Array.isArray(rows)) setWardsMeta(rows);
@@ -504,7 +504,7 @@ const SewerageMonitoring: React.FC = () => {
           <SmartSystemFilter
             type="both"
             onFilterChange={handleFilterChange}
-            apiBaseUrl={`${SEWERAGE_BASE_URL}/sewerages`}
+            apiBaseUrl={`${SEWERAGE_BASE_URL}/devices/sewerages`}
             initialCity={navState?.selectedCity}
             initialArea={navState?.selectedArea}
             includeAllWards={true}

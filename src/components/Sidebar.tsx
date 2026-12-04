@@ -13,7 +13,8 @@ import {
   ShieldAlert,
   Waves,
   Gauge,
-  AlertTriangle
+  AlertTriangle,
+  LineChart
 } from 'lucide-react';
 import { DrainageIcon } from '@/components/icons/DrainageIcon';
 import { cn } from '@/lib/utils';
@@ -40,9 +41,9 @@ const navigationItems: NavigationItem[] = [
     icon: LayoutGrid
   },
   {
-    title: 'Alerts',
-    href: '/alerts',
-    icon: Bell
+    title: 'Yearly Forecasting',
+    href: '/yearly-forecasting',
+    icon: LineChart
   }
 ];
 
@@ -94,6 +95,11 @@ const configurationItems: NavigationItem[] = [
     title: 'Networks',
     href: '/networks',
     icon: Wifi
+  },
+  {
+    title: 'Alerts',
+    href: '/alerts',
+    icon: Bell
   }
 ];
 
@@ -169,7 +175,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
     };
   }, []);
 
-  const dynamicNavItems: NavigationItem[] = navigationItems.map((item) =>
+  const dynamicConfigItems: NavigationItem[] = configurationItems.map((item) =>
     item.href === '/alerts'
       ? {
           ...item,
@@ -206,7 +212,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               Main
             </h2>
             <nav className="space-y-0.5">
-              {dynamicNavItems.map((item) => (
+              {navigationItems.map((item) => (
                 <NavItem key={item.href} item={item} onClick={onClose} />
               ))}
             </nav>
@@ -230,7 +236,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
               Configurations
             </h2>
             <nav className="space-y-0.5">
-              {configurationItems.map((item) => (
+              {dynamicConfigItems.map((item) => (
                 <NavItem key={item.href} item={item} onClick={onClose} />
               ))}
             </nav>

@@ -1,11 +1,12 @@
 import { apiFetch } from "@/lib/auth";
 import { BASE_URL, DRAINAGE_BASE_URL } from '@/helper/base_url';
+import { fetchAnalyticsSlice, fetchDomainLookupList } from '@/lib/api/devicesApi';
 
-const API_BASE_URL = `${DRAINAGE_BASE_URL}/drainages`;
-const DRAINAGE_BASE = BASE_URL;
+const API_BASE_URL = `${DRAINAGE_BASE_URL}/devices/drainages`;
+const INSPECTIONS_BASE_URL = `${DRAINAGE_BASE_URL}/inspections/drainages`;
 
 export const createDrainage = async (payload: any) => {
-  return await apiFetch(`${API_BASE_URL}/`, {
+  return await apiFetch(API_BASE_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -13,7 +14,7 @@ export const createDrainage = async (payload: any) => {
 };
 
 export const updateDrainage = async (deviceId: string, updatePayload: any) => {
-  return await apiFetch(`${API_BASE_URL}/${deviceId}`, {
+  return await apiFetch(`${API_BASE_URL}/${encodeURIComponent(deviceId)}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(updatePayload),
@@ -21,11 +22,11 @@ export const updateDrainage = async (deviceId: string, updatePayload: any) => {
 };
 
 export const deleteDrainage = async (deviceId: string) => {
-  return await apiFetch(`${API_BASE_URL}/${deviceId}`, { method: 'DELETE' });
+  return await apiFetch(`${API_BASE_URL}?device_id=${encodeURIComponent(deviceId)}`, { method: 'DELETE' });
 };
 
 export const sendDrainageDownlink = async (devEUI: string, payload: any) => {
-  return await apiFetch(`${API_BASE_URL}/${devEUI}/downlink`, {
+  return await apiFetch(`${BASE_URL}/mqtt/${encodeURIComponent(devEUI)}/downlink`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -33,38 +34,34 @@ export const sendDrainageDownlink = async (devEUI: string, payload: any) => {
 };
 
 export const fetchLookupList = async (url: string) => {
-  return await apiFetch(url);
+  return await fetchDomainLookupList(url);
 };
 
 export const getDeviceProfiles = async () => {
-  return await apiFetch(`${DRAINAGE_BASE}/drainages/loriot/device-profiles`);
+  return await apiFetch(`${BASE_URL}/mqtt/profiles`);
 };
 
 export const updateChannelPlan = async (devEUI: string, cpTemplateId: number) => {
   return await apiFetch(
-    `${DRAINAGE_BASE}/drainages/${devEUI}/channel-plan?device_template_id=${cpTemplateId}`,
+    `${BASE_URL}/mqtt/${encodeURIComponent(devEUI)}/channel-plan?device_template_id=${cpTemplateId}`,
     { method: "POST" }
   );
 };
 
 export const getDrainageByDevEUI = async (devEUI: string) => {
-  return await apiFetch(`${API_BASE_URL}/dashboard/${encodeURIComponent(devEUI)}`);
+  return await apiFetch(`${API_BASE_URL}?device_id=${encodeURIComponent(devEUI)}`);
 };
 
 export const fetchDrainageAnalyticsOverview = async (city: string) => {
-  return await apiFetch(`${API_BASE_URL}/analytics/overview?city=${encodeURIComponent(city)}`);
+  return await fetchAnalyticsSlice(DRAINAGE_BASE_URL, 'drainages', 'overview', { city });
 };
 
 export const fetchDrainageStatusDistribution = async (city: string, area: string) => {
-  return await apiFetch(
-    `${API_BASE_URL}/analytics/status-distribution?city=${encodeURIComponent(city)}&area=${encodeURIComponent(area)}`
-  );
+  return await fetchAnalyticsSlice(DRAINAGE_BASE_URL, 'drainages', 'distribution', { city, area });
 };
 
 export const fetchDrainageTrend = async (city: string, area: string, view: string) => {
-  return await apiFetch(
-    `${API_BASE_URL}/analytics/trend?city=${encodeURIComponent(city)}&area=${encodeURIComponent(area)}&view=${view}`
-  );
+  return await fetchAnalyticsSlice(DRAINAGE_BASE_URL, 'drainages', 'trend', { city, area, view });
 };
 
 // --- UF-03: Drain Condition Monitoring, Inspections & Maintenance ---
@@ -170,7 +167,7 @@ export interface DrainInspectionCreatePayload {
 export const fetchDrainConditionPriorities = async (city: string, area?: string) => {
   const params = new URLSearchParams({ city });
   if (area && area !== 'All Areas') params.set('area', area);
-  return await apiFetch(`${API_BASE_URL}/condition/priorities?${params.toString()}`);
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/priorities?${params.toString()}`);
 };
 
 export const fetchDrainInspections = async (opts: { city?: string; area?: string; device_id?: string; limit?: number } = {}) => {
@@ -179,11 +176,11 @@ export const fetchDrainInspections = async (opts: { city?: string; area?: string
   if (opts.area && opts.area !== 'All Areas') params.set('area', opts.area);
   if (opts.device_id) params.set('device_id', opts.device_id);
   if (opts.limit) params.set('limit', String(opts.limit));
-  return await apiFetch(`${API_BASE_URL}/inspections?${params.toString()}`);
+  return await apiFetch(`${INSPECTIONS_BASE_URL}?${params.toString()}`);
 };
 
 export const createDrainInspection = async (deviceId: string, payload: DrainInspectionCreatePayload) => {
-  return await apiFetch(`${API_BASE_URL}/${encodeURIComponent(deviceId)}/inspections`, {
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/${encodeURIComponent(deviceId)}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
@@ -191,29 +188,25 @@ export const createDrainInspection = async (deviceId: string, payload: DrainInsp
 };
 
 export const updateDrainInspection = async (inspectionId: string, payload: Partial<DrainInspectionCreatePayload>) => {
-  return await apiFetch(`${API_BASE_URL}/inspections/${encodeURIComponent(inspectionId)}`, {
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/${encodeURIComponent(inspectionId)}`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });
 };
 
-export const fetchDrainConditionAlerts = async (opts: { city?: string; area?: string; active_only?: boolean } = {}) => {
-  const params = new URLSearchParams();
-  if (opts.city) params.set('city', opts.city);
-  if (opts.area && opts.area !== 'All Areas') params.set('area', opts.area);
-  if (opts.active_only !== undefined) params.set('active_only', String(opts.active_only));
-  return await apiFetch(`${API_BASE_URL}/condition/alerts?${params.toString()}`);
+export const fetchDrainConditionAlerts = async (_opts: { city?: string; area?: string; active_only?: boolean } = {}) => {
+  return await apiFetch(`${BASE_URL}/alerts/?filter=drain_condition`);
 };
 
 export const acknowledgeDrainConditionAlert = async (alertId: string) => {
-  return await apiFetch(`${API_BASE_URL}/condition/alerts/${encodeURIComponent(alertId)}/acknowledge`, {
+  return await apiFetch(`${BASE_URL}/alerts/acknowledge/${encodeURIComponent(alertId)}`, {
     method: 'PUT',
   });
 };
 
 export const resolveDrainConditionAlert = async (alertId: string) => {
-  return await apiFetch(`${API_BASE_URL}/condition/alerts/${encodeURIComponent(alertId)}/resolve`, {
+  return await apiFetch(`${BASE_URL}/alerts/resolve/${encodeURIComponent(alertId)}`, {
     method: 'PUT',
   });
 };

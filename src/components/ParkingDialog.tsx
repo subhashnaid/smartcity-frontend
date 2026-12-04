@@ -27,7 +27,7 @@ import {
   AlertDialogTrigger,
 } from '@/components/ui/alert-dialog';
 
-const API_BASE = `${PARKING_BASE_URL}/parking`;
+const API_BASE = `${PARKING_BASE_URL}/devices/parking`;
 
 // --- Types ---
 
@@ -217,11 +217,11 @@ export function ParkingSlotFormDialog({ trigger, mode, slotData, lockedZone, onS
   // need a matching <option> to actually display the locked value; without
   // this, they'd silently fall back to the empty placeholder even though
   // formData.city/area is set correctly.
-  const citiesUrl = open ? `${API_BASE}/cities` : null;
+  const citiesUrl = open ? `${API_BASE}/filters` : null;
   const areasUrl = open && formData.city
-    ? `${API_BASE}/areas?city=${encodeURIComponent(formData.city)}` : null;
+    ? `${API_BASE}/filters?city=${encodeURIComponent(formData.city)}` : null;
   const zonesUrl = open && !zoneIsLocked && formData.city && formData.area
-    ? `${API_BASE}/zones?city=${encodeURIComponent(formData.city)}&area=${encodeURIComponent(formData.area)}` : null;
+    ? `${API_BASE}/filters?city=${encodeURIComponent(formData.city)}&area=${encodeURIComponent(formData.area)}` : null;
 
   const cities = useLookupList(citiesUrl);
   const areas = useLookupList(areasUrl);

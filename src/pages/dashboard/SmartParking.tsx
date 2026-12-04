@@ -345,7 +345,7 @@ const SmartParking = () => {
           <SmartSystemFilter
             type="both"
             onFilterChange={handleFilterChange}
-            apiBaseUrl={`${BASE_URL}/parking`}
+            apiBaseUrl={`${BASE_URL}/devices/parking`}
             initialCity={navState?.selectedCity}
             initialArea={navState?.selectedArea}
           />

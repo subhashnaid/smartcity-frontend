@@ -1,7 +1,9 @@
 import { apiFetch } from "@/lib/auth";
 import { SEWERAGE_BASE_URL } from "@/helper/base_url";
+import { fetchAnalyticsSlice } from "@/lib/api/devicesApi";
 
-const API_BASE_URL = `${SEWERAGE_BASE_URL}/sewerages`;
+const DEVICES_BASE_URL = `${SEWERAGE_BASE_URL}/devices/sewerages`;
+const INSPECTIONS_BASE_URL = `${SEWERAGE_BASE_URL}/inspections/sewerages`;
 
 export type AccumulationLevel = "none" | "low" | "moderate" | "high" | "severe";
 export type OverflowRiskClass = "Normal" | "Warning" | "Critical";
@@ -99,15 +101,30 @@ export interface SewerAssessment {
   is_abnormal_rise: boolean;
   is_blockage_detected: boolean;
   blockage_reason?: string | null;
-  manhole_condition: ManholeCondition;
-  silt_level: AccumulationLevel;
+  sludge_level: AccumulationLevel;
   silt_depth_cm: number;
-  grease_debris_level: AccumulationLevel;
-  maintenance_activity: MaintenanceActivity;
+  manhole_condition: ManholeCondition;
   maintenance_status: MaintenanceStatus;
+  last_activity_type?: string | null;
   last_inspected_at?: string | null;
   last_cleaned_at?: string | null;
+  active_alerts_count: number;
   recommended_action: string;
+}
+
+export interface SewerMaintenancePriorityResponse {
+  city: string;
+  area?: string | null;
+  overview: {
+    total_manholes: number;
+    normal_count: number;
+    warning_count: number;
+    critical_count: number;
+    suspected_blockages: number;
+    pending_maintenance: number;
+    active_alerts: number;
+  };
+  assessments: SewerAssessment[];
 }
 
 export interface SewerInspectionRecord {
@@ -118,14 +135,13 @@ export interface SewerInspectionRecord {
   area?: string | null;
   inspector_name: string;
   inspected_at: string;
-  manhole_condition: ManholeCondition;
-  silt_level: AccumulationLevel;
+  sludge_level: AccumulationLevel;
   silt_depth_cm: number;
-  grease_debris_level: AccumulationLevel;
+  manhole_condition: ManholeCondition;
   blockage_observed: boolean;
   blockage_location?: string | null;
+  activity_type: MaintenanceActivity;
   observed_risk_class: OverflowRiskClass;
-  maintenance_activity: MaintenanceActivity;
   maintenance_status: MaintenanceStatus;
   cleaning_performed: boolean;
   cleaned_at?: string | null;
@@ -136,13 +152,12 @@ export interface SewerInspectionRecord {
 
 export interface SewerInspectionCreatePayload {
   inspector_name?: string;
-  manhole_condition: ManholeCondition;
-  silt_level: AccumulationLevel;
+  sludge_level: AccumulationLevel;
   silt_depth_cm: number;
-  grease_debris_level: AccumulationLevel;
+  manhole_condition: ManholeCondition;
   blockage_observed: boolean;
   blockage_location?: string;
-  maintenance_activity: MaintenanceActivity;
+  activity_type: MaintenanceActivity;
   maintenance_status: MaintenanceStatus;
   cleaning_performed: boolean;
   cleaned_by?: string;
@@ -156,24 +171,22 @@ const buildScopeParams = (city: string, area?: string) => {
 };
 
 export const fetchSewerageOverview = async (city: string, area?: string) => {
-  return await apiFetch(`${API_BASE_URL}/analytics/overview?${buildScopeParams(city, area).toString()}`);
+  return await fetchAnalyticsSlice(SEWERAGE_BASE_URL, "sewerages", "overview", { city, area });
 };
 
 export const fetchSewerageStatusDistribution = async (city: string, area?: string) => {
-  return await apiFetch(`${API_BASE_URL}/analytics/status-distribution?${buildScopeParams(city, area).toString()}`);
+  return await fetchAnalyticsSlice(SEWERAGE_BASE_URL, "sewerages", "distribution", { city, area });
 };
 
 export const fetchSewerageTrend = async (city: string, area?: string, view = "weekly") => {
-  const params = buildScopeParams(city, area);
-  params.set("view", view);
-  return await apiFetch(`${API_BASE_URL}/analytics/trend?${params.toString()}`);
+  return await fetchAnalyticsSlice(SEWERAGE_BASE_URL, "sewerages", "trend", { city, area, view });
 };
 
 export const fetchSewerManholes = async (city: string, area?: string, limit = 24, offset = 0) => {
   const params = buildScopeParams(city, area);
   params.set("limit", String(limit));
   params.set("offset", String(offset));
-  return await apiFetch(`${API_BASE_URL}/manholes?${params.toString()}`);
+  return await apiFetch(`${DEVICES_BASE_URL}?${params.toString()}`);
 };
 
 export const createSewerManhole = async (payload: {
@@ -186,7 +199,7 @@ export const createSewerManhole = async (payload: {
   critical_level_percent: number;
   location: { latitude: number; longitude: number };
 }) => {
-  return await apiFetch(`${API_BASE_URL}/`, {
+  return await apiFetch(DEVICES_BASE_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -194,13 +207,13 @@ export const createSewerManhole = async (payload: {
 };
 
 export const deleteSewerManhole = async (deviceId: string) => {
-  return await apiFetch(`${API_BASE_URL}/${encodeURIComponent(deviceId)}`, {
+  return await apiFetch(`${DEVICES_BASE_URL}?device_id=${encodeURIComponent(deviceId)}`, {
     method: "DELETE",
   });
 };
 
 export const fetchSewerMaintenancePriorities = async (city: string, area?: string) => {
-  return await apiFetch(`${API_BASE_URL}/condition/priorities?${buildScopeParams(city, area).toString()}`);
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/priorities?${buildScopeParams(city, area).toString()}`);
 };
 
 export const fetchSewerInspections = async (opts: { city?: string; area?: string; device_id?: string; limit?: number } = {}) => {
@@ -209,11 +222,11 @@ export const fetchSewerInspections = async (opts: { city?: string; area?: string
   if (opts.area && opts.area !== "All Areas") params.set("area", opts.area);
   if (opts.device_id) params.set("device_id", opts.device_id);
   if (opts.limit) params.set("limit", String(opts.limit));
-  return await apiFetch(`${API_BASE_URL}/inspections?${params.toString()}`);
+  return await apiFetch(`${INSPECTIONS_BASE_URL}?${params.toString()}`);
 };
 
 export const createSewerInspection = async (deviceId: string, payload: SewerInspectionCreatePayload) => {
-  return await apiFetch(`${API_BASE_URL}/${encodeURIComponent(deviceId)}/inspections`, {
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/${encodeURIComponent(deviceId)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),
@@ -221,7 +234,7 @@ export const createSewerInspection = async (deviceId: string, payload: SewerInsp
 };
 
 export const updateSewerInspection = async (inspectionId: string, payload: Partial<SewerInspectionCreatePayload>) => {
-  return await apiFetch(`${API_BASE_URL}/inspections/${encodeURIComponent(inspectionId)}`, {
+  return await apiFetch(`${INSPECTIONS_BASE_URL}/${encodeURIComponent(inspectionId)}`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload),

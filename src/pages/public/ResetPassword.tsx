@@ -50,10 +50,10 @@ const ResetPassword = () => {
 
     setLoading(true);
     try {
-      const res = await fetch(`${TANKS_BASE_URL}/users/reset-password`, {
+      const res = await fetch(`${TANKS_BASE_URL}/users/password-reset`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, new_password: newPassword }),
+        body: JSON.stringify({ action: 'reset', token, new_password: newPassword }),
       });
 
       if (!res.ok) {

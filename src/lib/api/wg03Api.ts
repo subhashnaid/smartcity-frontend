@@ -18,6 +18,13 @@ import type {
   Wg03WardCorrelation,
 } from '@/lib/api/wg03Types';
 
+export interface Wg03OverviewResponse {
+  categories: Wg03Category[];
+  kpis: Wg03Kpis;
+  hotspots: Wg03Hotspot[];
+  trends: Wg03TrendBucket[];
+}
+
 export function getWg03ApiBaseUrl(): string {
   const configured = import.meta.env.VITE_WG01_API_BASE_URL || BASE_URL;
   return String(configured).replace(/\/+$/, '');
@@ -64,36 +71,49 @@ async function fetchWg03Json<T>(path: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
-export function fetchWg03Categories(): Promise<Wg03Category[]> {
-  return fetchWg03Json<Wg03Category[]>('/categories');
-}
-
-export function fetchWg03Kpis(asOf?: string): Promise<Wg03Kpis> {
-  const qs = asOf ? `?as_of=${encodeURIComponent(asOf)}` : '';
-  return fetchWg03Json<Wg03Kpis>(`/kpis${qs}`);
-}
-
-export function fetchWg03Hotspots(wardNo?: number, asOf?: string): Promise<Wg03Hotspot[]> {
+export function fetchWg03Overview(params?: {
+  granularity?: 'day' | 'week' | 'month';
+  wardNo?: number;
+  category?: string;
+  from?: string;
+  to?: string;
+  asOf?: string;
+}): Promise<Wg03OverviewResponse> {
   const qs = new URLSearchParams();
-  if (wardNo) qs.set('ward_no', String(wardNo));
-  if (asOf) qs.set('as_of', asOf);
+  if (params?.granularity) qs.set('granularity', params.granularity);
+  if (params?.wardNo) qs.set('ward_no', String(params.wardNo));
+  if (params?.category) qs.set('category', params.category);
+  if (params?.from) qs.set('from', params.from);
+  if (params?.to) qs.set('to', params.to);
+  if (params?.asOf) qs.set('as_of', params.asOf);
   const s = qs.toString();
-  return fetchWg03Json<Wg03Hotspot[]>(`/hotspots${s ? `?${s}` : ''}`);
+  return fetchWg03Json<Wg03OverviewResponse>(`/overview${s ? `?${s}` : ''}`);
 }
 
-export function fetchWg03Trends(params: {
+export async function fetchWg03Categories(): Promise<Wg03Category[]> {
+  const data = await fetchWg03Overview();
+  return data.categories;
+}
+
+export async function fetchWg03Kpis(asOf?: string): Promise<Wg03Kpis> {
+  const data = await fetchWg03Overview({ asOf });
+  return data.kpis;
+}
+
+export async function fetchWg03Hotspots(wardNo?: number, asOf?: string): Promise<Wg03Hotspot[]> {
+  const data = await fetchWg03Overview({ wardNo, asOf });
+  return data.hotspots;
+}
+
+export async function fetchWg03Trends(params: {
   granularity: 'day' | 'week' | 'month';
   wardNo?: number;
   category?: string;
   from?: string;
   to?: string;
 }): Promise<Wg03TrendBucket[]> {
-  const qs = new URLSearchParams({ granularity: params.granularity });
-  if (params.wardNo) qs.set('ward_no', String(params.wardNo));
-  if (params.category) qs.set('category', params.category);
-  if (params.from) qs.set('from', params.from);
-  if (params.to) qs.set('to', params.to);
-  return fetchWg03Json<Wg03TrendBucket[]>(`/trends?${qs.toString()}`);
+  const data = await fetchWg03Overview(params);
+  return data.trends;
 }
 
 export function fetchWg03Complaints(params: {

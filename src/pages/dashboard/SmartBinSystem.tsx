@@ -128,7 +128,7 @@ interface BinUpdateFormData {
 
 // --- 2. API Configuration and Mappers ---
 
-const API_BASE_URL = `${DUSTBINS_BASE_URL}/dustbins`;
+const API_BASE_URL = `${DUSTBINS_BASE_URL}/devices/dustbins`;
 
 const getStatusByLevel = (level: number): 'full' | 'warning' | 'normal' | 'low' => {
   if (level > 90) return 'full';
@@ -449,7 +449,7 @@ const SmartBinSystem = () => {
             <SmartSystemFilter
               type="both"
               onFilterChange={handleFilterChange}
-              apiBaseUrl={`${DUSTBINS_BASE_URL}/dustbins`}
+              apiBaseUrl={`${DUSTBINS_BASE_URL}/devices/dustbins`}
               initialCity={navState?.selectedCity}
               initialArea={navState?.selectedArea}
             />

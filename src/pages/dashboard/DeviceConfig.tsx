@@ -20,10 +20,10 @@ import { TANKS_BASE_URL, DUSTBINS_BASE_URL, DRAINAGE_BASE_URL, PARKING_BASE_URL 
 type DeviceType = 'water_tank' | 'dustbin' | 'drainage' | 'parking';
 
 const DEVICE_TYPE_CONFIG: Record<DeviceType, { label: string; icon: React.ElementType; apiBase: string }> = {
-  water_tank: { label: 'Water Tank', icon: Droplets, apiBase: `${TANKS_BASE_URL}/water-tanks` },
-  dustbin: { label: 'Dustbin', icon: Trash2, apiBase: `${DUSTBINS_BASE_URL}/dustbins` },
-  drainage: { label: 'Drainage', icon: DrainageIcon, apiBase: `${DRAINAGE_BASE_URL}/drainages` },
-  parking: { label: 'Parking Slot', icon: Car, apiBase: `${PARKING_BASE_URL}/parking` },
+  water_tank: { label: 'Water Tank', icon: Droplets, apiBase: `${TANKS_BASE_URL}/devices/water-tanks` },
+  dustbin: { label: 'Dustbin', icon: Trash2, apiBase: `${DUSTBINS_BASE_URL}/devices/dustbins` },
+  drainage: { label: 'Drainage', icon: DrainageIcon, apiBase: `${DRAINAGE_BASE_URL}/devices/drainages` },
+  parking: { label: 'Parking Slot', icon: Car, apiBase: `${PARKING_BASE_URL}/devices/parking` },
 };
 
 const QRScannerWidget = ({ onScanSuccess, onCancel }: { onScanSuccess: (data: string) => void; onCancel: () => void }) => {

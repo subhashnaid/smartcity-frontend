@@ -8,7 +8,7 @@ export function subscribeToWaterTanksArea<T>(
   offset: number,
   callbacks: WsCallbacks<T>
 ) {
-  const wsUrl = TANKS_BASE_URL.replace('http', 'ws') + '/water-tanks/ws/dashboard/by-area';
+  const wsUrl = TANKS_BASE_URL.replace('http', 'ws') + '/ws/devices/water-tanks/by-area';
   const manager = new WsManager<T>(wsUrl, callbacks, {
     initialPayload: { city, area, limit, offset },
     reconnect: false

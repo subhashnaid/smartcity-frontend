@@ -110,7 +110,7 @@ const DrainConditionMonitoring: React.FC = () => {
 
   useEffect(() => {
     let cancelled = false;
-    apiFetch(`${BASE_URL}/wards`)
+    apiFetch(`${BASE_URL}/wards?format=full`)
       .then((res) => (res.ok ? res.json() : []))
       .then((rows) => {
         if (!cancelled && Array.isArray(rows)) {
@@ -238,7 +238,7 @@ const DrainConditionMonitoring: React.FC = () => {
           <SmartSystemFilter
             type="both"
             onFilterChange={handleFilterChange}
-            apiBaseUrl={`${DRAINAGE_BASE_URL}/drainages`}
+            apiBaseUrl={`${DRAINAGE_BASE_URL}/devices/drainages`}
             initialCity={navState?.selectedCity}
             initialArea={navState?.selectedArea}
             includeAllWards={true}

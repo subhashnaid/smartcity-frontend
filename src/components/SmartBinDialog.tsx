@@ -195,9 +195,9 @@ export function SmartBinDialog({ trigger, mode, binData, onSubmit, onSendDownlin
   };
 
   const [formData, setFormData] = useState<BinFormState>(extractInitialState());
-  const citiesUrl = open ? `${BINS_BASE_URL}/dustbins/cities` : null;
+  const citiesUrl = open ? `${BINS_BASE_URL}/devices/dustbins/filters` : null;
   const areasUrl = open && formData.city
-    ? `${BINS_BASE_URL}/dustbins/areas?city=${encodeURIComponent(formData.city)}`
+    ? `${BINS_BASE_URL}/devices/dustbins/filters?city=${encodeURIComponent(formData.city)}`
     : null;
   const cities = useLookupList(citiesUrl);
   const areas = useLookupList(areasUrl);
