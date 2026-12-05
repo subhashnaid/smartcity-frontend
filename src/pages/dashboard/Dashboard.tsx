@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Wg01DashboardSummary } from '@/components/Wg01DashboardSummary';
 import {
   Activity,
   Wifi,
@@ -9,7 +8,6 @@ import {
   Droplets,
   Car,
   Trash2,
-  Waves,
   Gauge,
   MapPin,
   Sun,
@@ -26,7 +24,6 @@ import {
   ArrowUpRight,
   ArrowRight,
   ShieldCheck,
-  ShieldAlert,
   ChevronDown,
   Monitor,
   CheckCircle2,
@@ -39,6 +36,8 @@ import {
 import { useNavigate } from "react-router-dom";
 import { cn } from '@/lib/utils';
 import { createDashboardWs } from '@/lib/websocket/dashboard';
+import { useWg01Kpis } from '@/hooks/useWg01Data';
+import { useWg03Kpis } from '@/hooks/useWg03Data';
 import {
   fetchCurrentWeather,
   fetchAirPollution,
@@ -401,6 +400,8 @@ const Dashboard: React.FC = () => {
   const sewerage = useDashboardWs<SewerageStatus>('/dashboard/sewerage-status', DEFAULT_SEWERAGE);
   const smartBins = useDashboardWs<BinStatus>('/dashboard/smart-bins-status', DEFAULT_BINS);
   const parking = useDashboardWs<ParkingStatus>('/dashboard/smart-parking-status', DEFAULT_PARKING);
+  const wg01KpisQuery = useWg01Kpis();
+  const wg03KpisQuery = useWg03Kpis();
 
   const [drainConditionSummary, setDrainConditionSummary] = useState<{
     total: number;
@@ -868,6 +869,37 @@ const Dashboard: React.FC = () => {
         ? `${sewerage.blocked} suspected blockages`
         : 'Manhole & overflow monitoring';
 
+    const wg01Kpis = wg01KpisQuery.data;
+    const wg01Met = wg01Kpis?.wards_meeting_lpcd.met ?? 0;
+    const wg01TotalWards = wg01Kpis?.wards_meeting_lpcd.total ?? 0;
+    const wg01Below = Math.max(0, wg01TotalWards - wg01Met);
+    const waterSupplySegments: StatusSegment[] = [
+      { value: wg01Met, color: '#22C55E', label: 'Norm ≥ 135L' },
+      { value: wg01Below, color: '#F59E0B', label: 'Below Norm' },
+    ];
+    const waterSupplyGaugeStyle = { background: getStatusGaugeConic(waterSupplySegments, wg01TotalWards) };
+    const waterSupplyGaugeTitle = getStatusGaugeTitle('Water Supply', waterSupplySegments, wg01TotalWards);
+    const waterSupplyValue = wg01Kpis ? `${wg01Met}/${wg01TotalWards}` : '—';
+    const waterSupplyDesc =
+      wg01Kpis?.city_lpcd.value != null
+        ? `City avg ${wg01Kpis.city_lpcd.value.toFixed(1)} L/day`
+        : '64-ward supply monitoring';
+
+    const wg03Kpis = wg03KpisQuery.data;
+    const wg03Total = wg03Kpis?.total_complaints ?? 0;
+    const wg03Resolved = wg03Kpis?.resolved_complaints ?? 0;
+    const wg03Open = wg03Kpis?.open_complaints ?? 0;
+    const grievanceSegments: StatusSegment[] = [
+      { value: wg03Resolved, color: '#22C55E', label: 'Resolved' },
+      { value: wg03Open, color: '#F59E0B', label: 'Open Tickets' },
+    ];
+    const grievanceGaugeStyle = { background: getStatusGaugeConic(grievanceSegments, wg03Total) };
+    const grievanceGaugeTitle = getStatusGaugeTitle('Water Grievances', grievanceSegments, wg03Total);
+    const grievanceValue = wg03Kpis ? `${wg03Total}` : '—';
+    const grievanceDesc = wg03Kpis
+      ? `${wg03Kpis.health_risk_clusters} health risk · ${wg03Kpis.critical_or_high_alerts} high alerts`
+      : 'Repeated complaint clusters';
+
     return (
       <div className="space-y-3">
         <div className="pb-1">
@@ -1141,18 +1173,28 @@ const Dashboard: React.FC = () => {
             title="Open Drain Condition Monitoring Workspace"
           >
             <div className="flex flex-row items-center gap-3 sm:gap-3.5 mb-3 flex-grow">
-              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch rounded-xl border border-[#08A6C3]/25 bg-gradient-to-br from-[#EAF8FB] to-[#D4F0F7] flex flex-col items-center justify-center gap-1.5 shadow-inner transition-transform duration-300 group-hover:scale-105">
-                <div className="w-10 h-10 rounded-full bg-white/90 border border-[#08B7C2]/30 flex items-center justify-center shadow-sm text-[#0E7390]">
-                  <ShieldAlert className="w-5 h-5" strokeWidth={2.2} />
-                </div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0E7390]">Health</span>
+              {/* Left Side: Illustrative Graphic */}
+              {/* Light theme: 3D sticker icon */}
+              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch flex items-center justify-center">
+                <img
+                  src="/system-icons/drain-condition.png"
+                  alt="Drain Condition"
+                  className="w-full h-full max-h-[110px] object-contain transition-transform duration-300 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
-              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_14px_rgba(8,183,194,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#062a32] to-[#021317] group-hover:border-cyan-400/80 group-hover:shadow-[0_0_20px_rgba(8,183,194,0.5)] transition-all duration-300">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[#00D2FF] shadow-[0_0_12px_rgba(0,210,255,0.35)]">
-                  <ShieldAlert className="w-4.5 h-4.5" strokeWidth={2.2} />
-                </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-200">Health</span>
+              {/* Dark theme: Scenic card with ambient glow and glass highlight layer */}
+              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_14px_rgba(8,183,194,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] items-center justify-center bg-gradient-to-b from-[#062a32] to-[#021317] group-hover:border-cyan-400/80 group-hover:shadow-[0_0_20px_rgba(8,183,194,0.5)] transition-all duration-300">
+                <img
+                  src="/system-icons/dark-drain-condition.png"
+                  alt="Drain Condition"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 contrast-[1.05] brightness-[1.03]"
+                  loading="lazy"
+                />
+                {/* Specular & Ambient Highlight Layer */}
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-cyan-950/70 via-transparent to-cyan-300/20" />
+                {/* Inner Crisp Rim Highlight */}
                 <div className="absolute inset-0 pointer-events-none rounded-xl ring-1 ring-inset ring-white/15" />
               </div>
 
@@ -1216,18 +1258,28 @@ const Dashboard: React.FC = () => {
             title="Open Sewerage Monitoring Workspace"
           >
             <div className="flex flex-row items-center gap-3 sm:gap-3.5 mb-3 flex-grow">
-              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch rounded-xl border border-[#08A6C3]/25 bg-gradient-to-br from-[#EAF8FB] to-[#D4F0F7] flex flex-col items-center justify-center gap-1.5 shadow-inner transition-transform duration-300 group-hover:scale-105">
-                <div className="w-10 h-10 rounded-full bg-white/90 border border-[#08B7C2]/30 flex items-center justify-center shadow-sm text-[#0E7390]">
-                  <Waves className="w-5 h-5" strokeWidth={2.2} />
-                </div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0E7390]">Sewer</span>
+              {/* Left Side: Illustrative Graphic */}
+              {/* Light theme: 3D sticker icon */}
+              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch flex items-center justify-center">
+                <img
+                  src="/system-icons/sewerage.png"
+                  alt="Sewerage"
+                  className="w-full h-full max-h-[110px] object-contain transition-transform duration-300 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
               </div>
-              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_14px_rgba(8,183,194,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] flex-col items-center justify-center gap-1.5 bg-gradient-to-b from-[#062a32] to-[#021317] group-hover:border-cyan-400/80 group-hover:shadow-[0_0_20px_rgba(8,183,194,0.5)] transition-all duration-300">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-[#00D2FF] shadow-[0_0_12px_rgba(0,210,255,0.35)]">
-                  <Waves className="w-4.5 h-4.5" strokeWidth={2.2} />
-                </div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-200">Sewer</span>
+              {/* Dark theme: Scenic card with ambient glow and glass highlight layer */}
+              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_14px_rgba(8,183,194,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] items-center justify-center bg-gradient-to-b from-[#062a32] to-[#021317] group-hover:border-cyan-400/80 group-hover:shadow-[0_0_20px_rgba(8,183,194,0.5)] transition-all duration-300">
+                <img
+                  src="/system-icons/dark-sewerage.png"
+                  alt="Sewerage"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 contrast-[1.05] brightness-[1.03]"
+                  loading="lazy"
+                />
+                {/* Specular & Ambient Highlight Layer */}
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-cyan-950/70 via-transparent to-cyan-300/20" />
+                {/* Inner Crisp Rim Highlight */}
                 <div className="absolute inset-0 pointer-events-none rounded-xl ring-1 ring-inset ring-white/15" />
               </div>
 
@@ -1369,6 +1421,170 @@ const Dashboard: React.FC = () => {
               </span>
             </div>
           </div>
+
+          {/* Water Supply */}
+          <div
+            onClick={() => navigate('/water-governance/wg01')}
+            className={systemCardWaterTank}
+            title="Open Water Supply Monitoring Workspace"
+          >
+            <div className="flex flex-row items-center gap-3 sm:gap-3.5 mb-3 flex-grow">
+              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch flex items-center justify-center">
+                <img
+                  src="/system-icons/water-supply.png"
+                  alt="Water Supply"
+                  className="w-full h-full max-h-[110px] object-contain transition-transform duration-300 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-sky-400/50 shadow-[0_0_14px_rgba(14,165,233,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] items-center justify-center bg-gradient-to-b from-[#0a2738] to-[#04121a] group-hover:border-sky-400/80 group-hover:shadow-[0_0_20px_rgba(14,165,233,0.5)] transition-all duration-300">
+                <img
+                  src="/system-icons/dark-water-supply.png"
+                  alt="Water Supply"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 contrast-[1.05] brightness-[1.03]"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-sky-950/70 via-transparent to-sky-300/20" />
+                <div className="absolute inset-0 pointer-events-none rounded-xl ring-1 ring-inset ring-white/15" />
+              </div>
+
+              <div className="flex-1 min-w-0 flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-1.5 mb-1.5">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="mb-0.5 font-bold text-[0.92rem] sm:text-[0.95rem] tracking-tight text-[#0E7390] dark:text-white group-hover:text-[#0BB8A1] transition-colors truncate">
+                      Water Supply
+                    </h3>
+                    <p className="m-0 font-extrabold text-[1.45rem] sm:text-[1.75rem] tracking-tight text-[#0F172A] dark:text-white dark:drop-shadow-[0_2px_8px_rgba(255,255,255,0.22)] leading-none my-0.5">
+                      {waterSupplyValue}
+                    </p>
+                  </div>
+                  <div
+                    className={donutGaugeClass}
+                    style={waterSupplyGaugeStyle}
+                    role="img"
+                    aria-label="Water Supply Status Gauge"
+                    title={waterSupplyGaugeTitle}
+                  />
+                </div>
+
+                <ul className="list-none p-0 m-0 flex flex-col gap-1 w-full">
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className={dotActive} />
+                      <span className={kpiLabelText}>Norm ≥ 135L</span>
+                    </div>
+                    <span className={kpiValText}>{wg01Met}</span>
+                  </li>
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className={dotInactive} />
+                      <span className={kpiLabelText}>Below Norm</span>
+                    </div>
+                    <span className={kpiValText}>{wg01Below}</span>
+                  </li>
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className="w-2 h-2 rounded-full bg-[#08B7C2] shrink-0" />
+                      <span className={kpiLabelText}>Avg Supply</span>
+                    </div>
+                    <span className={kpiValText}>
+                      {wg01Kpis?.pop_weighted_hours.value != null
+                        ? `${wg01Kpis.pop_weighted_hours.value.toFixed(1)}h`
+                        : '—'}
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200/80 dark:border-slate-800/80 mt-auto">
+              <p className={kpiSubtext}>{waterSupplyDesc}</p>
+              <span className="text-xs sm:text-[13px] font-bold text-[#0E7390] dark:text-[#00D2FF] dark:drop-shadow-[0_0_8px_rgba(0,210,255,0.4)] flex items-center gap-1 group-hover:underline group-hover:text-[#0c627b] dark:group-hover:text-white transition-colors">
+                Open Page <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
+
+          {/* Water Grievances */}
+          <div
+            onClick={() => navigate('/water-governance/wg03')}
+            className={systemCardDrainage}
+            title="Open Water Grievance & Risk Monitoring Workspace"
+          >
+            <div className="flex flex-row items-center gap-3 sm:gap-3.5 mb-3 flex-grow">
+              <div className="dark:hidden w-[75px] sm:w-[85px] shrink-0 self-stretch flex items-center justify-center">
+                <img
+                  src="/system-icons/water-grievances.png"
+                  alt="Water Grievances"
+                  className="w-full h-full max-h-[110px] object-contain transition-transform duration-300 group-hover:scale-105"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+              <div className="hidden dark:flex relative w-[68px] sm:w-[74px] shrink-0 self-stretch rounded-xl overflow-hidden border border-cyan-400/50 shadow-[0_0_14px_rgba(8,183,194,0.35),inset_0_1px_1px_rgba(255,255,255,0.2)] items-center justify-center bg-gradient-to-b from-[#062a32] to-[#021317] group-hover:border-cyan-400/80 group-hover:shadow-[0_0_20px_rgba(8,183,194,0.5)] transition-all duration-300">
+                <img
+                  src="/system-icons/dark-water-grievances.png"
+                  alt="Water Grievances"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 contrast-[1.05] brightness-[1.03]"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-cyan-950/70 via-transparent to-cyan-300/20" />
+                <div className="absolute inset-0 pointer-events-none rounded-xl ring-1 ring-inset ring-white/15" />
+              </div>
+
+              <div className="flex-1 min-w-0 flex flex-col justify-between">
+                <div className="flex items-start justify-between gap-1.5 mb-1.5">
+                  <div className="min-w-0 flex-1">
+                    <h3 className="mb-0.5 font-bold text-[0.92rem] sm:text-[0.95rem] tracking-tight text-[#0E7390] dark:text-white group-hover:text-[#0BB8A1] transition-colors truncate">
+                      Water Grievances
+                    </h3>
+                    <p className="m-0 font-extrabold text-[1.45rem] sm:text-[1.75rem] tracking-tight text-[#0F172A] dark:text-white dark:drop-shadow-[0_2px_8px_rgba(255,255,255,0.22)] leading-none my-0.5">
+                      {grievanceValue}
+                    </p>
+                  </div>
+                  <div
+                    className={donutGaugeClass}
+                    style={grievanceGaugeStyle}
+                    role="img"
+                    aria-label="Water Grievances Status Gauge"
+                    title={grievanceGaugeTitle}
+                  />
+                </div>
+
+                <ul className="list-none p-0 m-0 flex flex-col gap-1 w-full">
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className={dotActive} />
+                      <span className={kpiLabelText}>Resolved</span>
+                    </div>
+                    <span className={kpiValText}>{wg03Resolved}</span>
+                  </li>
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className={dotInactive} />
+                      <span className={kpiLabelText}>Open Tickets</span>
+                    </div>
+                    <span className={kpiValText}>{wg03Open}</span>
+                  </li>
+                  <li className={kpiRow}>
+                    <div className={kpiLabelGroup}>
+                      <span className={dotOffline} />
+                      <span className={kpiLabelText}>Risk Alerts</span>
+                    </div>
+                    <span className={kpiValText}>{wg03Kpis?.open_risk_alerts ?? 0}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-slate-200/80 dark:border-slate-800/80 mt-auto">
+              <p className={kpiSubtext}>{grievanceDesc}</p>
+              <span className="text-xs sm:text-[13px] font-bold text-[#0E7390] dark:text-[#00D2FF] dark:drop-shadow-[0_0_8px_rgba(0,210,255,0.4)] flex items-center gap-1 group-hover:underline group-hover:text-[#0c627b] dark:group-hover:text-white transition-colors">
+                Open Page <ArrowUpRight className="w-3.5 h-3.5" />
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     );
@@ -1488,7 +1704,6 @@ const Dashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in-50 duration-200">
           {renderCoreMetrics()}
           {renderSmartSystems()}
-          <Wg01DashboardSummary />
         </div>
       )}
 

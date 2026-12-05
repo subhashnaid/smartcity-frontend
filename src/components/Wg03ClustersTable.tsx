@@ -285,12 +285,20 @@ export const Wg03ClustersTable: React.FC<Wg03ClustersTableProps> = ({
                   const key = `${h.ward_no}-${h.locality_key ?? 'w'}-${h.category_code}-${h.signal_type}-${i}`;
                   const isOpen = expandedKey === key;
                   const isSelected = selectedWardNo === h.ward_no;
-                  const matched = alerts.find(
-                    (a) =>
-                      a.ward_no === h.ward_no &&
-                      a.category_code === h.category_code &&
-                      a.status === 'OPEN'
-                  );
+                  const matched =
+                    alerts.find(
+                      (a) =>
+                        a.ward_no === h.ward_no &&
+                        a.category_code === h.category_code &&
+                        a.locality_key === h.locality_key &&
+                        a.status === 'OPEN'
+                    ) ??
+                    alerts.find(
+                      (a) =>
+                        a.ward_no === h.ward_no &&
+                        a.category_code === h.category_code &&
+                        a.status === 'OPEN'
+                    );
 
                   return (
                     <React.Fragment key={key}>
@@ -320,7 +328,7 @@ export const Wg03ClustersTable: React.FC<Wg03ClustersTableProps> = ({
                         <td className="py-2.5 pr-3 align-top whitespace-nowrap">
                           <button
                             type="button"
-                            onClick={() => onSelectWard(h.ward_no, false)}
+                            onClick={() => onSelectWard(h.ward_no, true)}
                             className="text-left font-semibold text-[#0E7390] dark:text-[#00D2FF] hover:underline"
                           >
                             Ward {h.ward_no}

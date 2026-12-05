@@ -1,37 +1,31 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
 import {
   Activity,
-  AlertTriangle,
-  ArrowRight,
-  BarChart3,
-  Bot,
+  // BarChart3,
   Building2,
   CalendarRange,
   Compass,
-  Droplets,
   ExternalLink,
   GitBranch,
   Info,
   Layers,
   LineChart,
   MapPin,
-  ShieldCheck,
-  TrendingUp,
+  // ShieldCheck,
+  // TrendingUp,
   Waves,
 } from 'lucide-react';
 import PageHeader from '@/components/PageHeader';
 import GlassIconDefs from '@/components/common/GlassIconDefs';
 import {
   WG01_CARD_CLASS,
-  WG01_FILTER_INPUT_CLASS,
   WG01_PANEL_CARD_CLASS,
   WG01_PANEL_HEADER_CLASS,
   WG01_PRIMARY_BTN_CLASS,
   WG01_SECTION_TITLE_CLASS,
   Wg01KpiCard,
 } from '@/components/ProvenanceBadge';
-import { Badge } from '@/components/ui/badge';
+// import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { cn } from '@/lib/utils';
@@ -116,6 +110,7 @@ const FORECASTING_MODULES: ForecastingModule[] = [
   },
 ];
 
+/*
 const INTEGRATION_PILLARS = [
   {
     icon: ShieldCheck,
@@ -133,14 +128,9 @@ const INTEGRATION_PILLARS = [
     detail: 'Supports annual budget allocation, network expansion scheduling, and policy impact evaluation.',
   },
 ];
+*/
 
 const YearlyForecasting: React.FC = () => {
-  const navigate = useNavigate();
-
-  const openMtmcDashboard = (tab = 'dashboard') => {
-    navigate(`/yearly-forecasting/dashboard?tab=${encodeURIComponent(tab)}`);
-  };
-
   return (
     <div className="space-y-6 animate-fade-in pb-8">
       <GlassIconDefs />
@@ -161,7 +151,7 @@ const YearlyForecasting: React.FC = () => {
                     <Info className="h-3.5 w-3.5 text-[#08B7C2] cursor-help inline" />
                   </TooltipTrigger>
                   <TooltipContent className="max-w-xs text-xs">
-                    Open the MTMC Yearly Forecasting dashboard directly from this overview.
+                    Open the deployed Smart Utility Demand dashboard in a new tab.
                   </TooltipContent>
                 </Tooltip>
               </span>
@@ -170,21 +160,18 @@ const YearlyForecasting: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Button
-              size="sm"
-              variant="outline"
-              className={`h-8 sm:h-9 text-xs gap-1.5 ${WG01_FILTER_INPUT_CLASS}`}
-              onClick={() => window.open(YEARLY_FORECASTING_URL, '_blank', 'noopener,noreferrer')}
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>Open New Tab</span>
-            </Button>
-            <Button
+              asChild
               size="sm"
               className={`h-8 sm:h-9 text-xs gap-1.5 px-4 ${WG01_PRIMARY_BTN_CLASS}`}
-              onClick={() => openMtmcDashboard('dashboard')}
             >
-              <span>Open MTMC Project Dashboard</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <a
+                href={YEARLY_FORECASTING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Open Smart Utility Dashboard</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
             </Button>
           </div>
         </div>
@@ -240,7 +227,7 @@ const YearlyForecasting: React.FC = () => {
           />
         </div>
 
-        {/* Overview Briefing Panel */}
+        {/* Overview Briefing Panel (commented out)
         <div className={WG01_PANEL_CARD_CLASS}>
           <div className={WG01_PANEL_HEADER_CLASS}>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -312,13 +299,14 @@ const YearlyForecasting: React.FC = () => {
             })}
           </div>
         </div>
+        */}
 
         {/* Integrated Modules Section */}
         <div className={WG01_PANEL_CARD_CLASS}>
           <div className={WG01_PANEL_HEADER_CLASS}>
             <h2 className={WG01_SECTION_TITLE_CLASS}>Forecasting &amp; Planning Modules</h2>
             <p className="text-xs text-slate-500 dark:text-[#94A3B8] pl-3.5 mt-0.5">
-              Select any area below to open that view directly inside the MTMC project dashboard.
+              Multi-year planning capabilities across the 64 MTMC wards.
             </p>
           </div>
 
@@ -326,13 +314,11 @@ const YearlyForecasting: React.FC = () => {
             {FORECASTING_MODULES.map((mod) => {
               const Icon = mod.icon;
               return (
-                <button
+                <div
                   key={mod.id}
-                  type="button"
-                  onClick={() => openMtmcDashboard(mod.id)}
                   className={cn(
                     WG01_CARD_CLASS,
-                    'p-4 text-left flex flex-col justify-between group cursor-pointer hover:border-[#08B7C2]/45 hover:border-t-[#0BB8A1] hover:shadow-[0_8px_22px_-2px_rgba(8,183,194,0.18)] dark:hover:border-[#00D2FF]/80 dark:hover:shadow-[0_0_22px_rgba(0,210,255,0.28)]'
+                    'p-4 text-left flex flex-col justify-between group hover:border-[#08B7C2]/45 hover:border-t-[#0BB8A1] hover:shadow-[0_8px_22px_-2px_rgba(8,183,194,0.18)] dark:hover:border-[#00D2FF]/80 dark:hover:shadow-[0_0_22px_rgba(0,210,255,0.28)]'
                   )}
                 >
                   <div>
@@ -340,7 +326,6 @@ const YearlyForecasting: React.FC = () => {
                       <div className={cn('w-9 h-9 rounded-full flex items-center justify-center shrink-0', mod.toneClass)}>
                         <Icon className="h-4 w-4" />
                       </div>
-                      <ArrowRight className="h-4 w-4 text-slate-400 group-hover:text-[#08B7C2] group-hover:translate-x-0.5 transition-all shrink-0 mt-1" />
                     </div>
 
                     <h3 className="text-sm font-bold text-[#0E7390] dark:text-white tracking-tight">
@@ -366,55 +351,9 @@ const YearlyForecasting: React.FC = () => {
                       ))}
                     </div>
                   </div>
-                </button>
+                </div>
               );
             })}
-          </div>
-        </div>
-
-        {/* Quick Navigation Strip */}
-        <div className={cn(WG01_CARD_CLASS, 'p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4')}>
-          <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 bg-emerald-50 dark:bg-emerald-500/20 dark:border dark:border-emerald-400/40 text-emerald-600 dark:text-emerald-400">
-              <Bot className="h-4 w-4" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-[#0F172A] dark:text-white">
-                Quick Access to MTMC Forecasting Views
-              </h3>
-              <p className="text-xs text-slate-500 dark:text-[#8EA3BE]">
-                Jump directly to Civic Alerts, the 64-Ward Directory, or the complete MTMC Command Center.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Button
-              size="sm"
-              variant="outline"
-              className={`h-8 text-xs gap-1.5 ${WG01_FILTER_INPUT_CLASS}`}
-              onClick={() => openMtmcDashboard('alerts')}
-            >
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
-              <span>Civic Alerts</span>
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className={`h-8 text-xs gap-1.5 ${WG01_FILTER_INPUT_CLASS}`}
-              onClick={() => openMtmcDashboard('ward-intel')}
-            >
-              <Droplets className="h-3.5 w-3.5 text-[#08B7C2]" />
-              <span>64-Ward Directory</span>
-            </Button>
-            <Button
-              size="sm"
-              className={`h-8 text-xs gap-1.5 ${WG01_PRIMARY_BTN_CLASS}`}
-              onClick={() => openMtmcDashboard('dashboard')}
-            >
-              <span>Launch MTMC Dashboard</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Button>
           </div>
         </div>
       </TooltipProvider>

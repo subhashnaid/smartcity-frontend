@@ -200,12 +200,26 @@ export function resolveWg03UserRole(): Wg03UserRole {
   try {
     const parts = token.split('.');
     if (parts.length < 2) return import.meta.env.DEV ? 'admin' : 'viewer';
-    const b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-    const json = JSON.parse(atob(b64)) as { role?: string; roles?: string[] };
-    const raw = (json.role ?? json.roles?.[0] ?? '').toLowerCase();
-    if (raw === 'admin' || raw === 'superadmin' || raw === 'administrator') return 'admin';
-    if (raw === 'operator' || raw === 'supervisor') return 'operator';
-    if (raw === 'viewer') return 'viewer';
+    const rawB64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    const paddedB64 = rawB64.padEnd(rawB64.length + ((4 - (rawB64.length % 4)) % 4), '=');
+    const json = JSON.parse(atob(paddedB64)) as {
+      role?: string;
+      roles?: string[];
+      user_metadata?: { role?: string };
+      app_metadata?: { role?: string };
+    };
+    const candidates = [
+      json.app_metadata?.role,
+      json.user_metadata?.role,
+      json.role,
+      json.roles?.[0],
+    ];
+    for (const candidate of candidates) {
+      const raw = (candidate ?? '').toLowerCase();
+      if (raw === 'admin' || raw === 'superadmin' || raw === 'administrator') return 'admin';
+      if (raw === 'operator' || raw === 'supervisor') return 'operator';
+      if (raw === 'viewer') return 'viewer';
+    }
   } catch {
     // ignore malformed JWT payload
   }

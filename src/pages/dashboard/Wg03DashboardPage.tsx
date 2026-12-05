@@ -51,7 +51,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { EmptyState } from '@/components/ui/EmptyState';
 import { ErrorState } from '@/components/ui/ErrorState';
 import { SkeletonLoader } from '@/components/ui/SkeletonLoader';
-import { useWg01WardGeoJson, useWg01Wards } from '@/hooks/useWg01Data';
+import { /* useWg01WardGeoJson, */ useWg01Wards } from '@/hooks/useWg01Data';
 import {
   WG03_QUERY_KEYS,
   useWg03Alerts,
@@ -60,6 +60,7 @@ import {
   useWg03Hotspots,
   useWg03Kpis,
   useWg03Mutations,
+  useWg03SummaryComplaints,
   useWg03Trends,
   useWg03WardCorrelation,
 } from '@/hooks/useWg03Data';
@@ -67,7 +68,7 @@ import { SeverityBadge } from '@/components/Wg03Badges';
 import { Wg03AlertsTab } from '@/components/Wg03AlertsTab';
 import { Wg03ClustersTable } from '@/components/Wg03ClustersTable';
 import { Wg03ComplaintsTab } from '@/components/Wg03ComplaintsTab';
-import { Wg03HotspotMap } from '@/components/Wg03HotspotMap';
+// import { Wg03HotspotMap } from '@/components/Wg03HotspotMap';
 import { Wg03VolumeAndCorrelation } from '@/components/Wg03VolumeAndCorrelation';
 import { Wg03WardDrawer } from '@/components/Wg03WardDrawer';
 import {
@@ -158,7 +159,7 @@ const CategoryBarTooltip = ({ active, payload }: any) => {
   const item = payload[0]?.payload;
   return (
     <div className="rounded-lg border border-[#08A6C3]/25 dark:border-[#0096C7]/40 bg-white dark:bg-[#071F3B] px-3 py-2 shadow-lg text-xs">
-      <p className="font-bold text-slate-900 dark:text-white">{item?.name}</p>
+      <p className="font-bold text-slate-900 dark:text-white">{item?.fullName ?? item?.name}</p>
       <p className="text-muted-foreground tabular-nums mt-0.5">{item?.count ?? 0} complaints</p>
     </div>
   );
@@ -189,7 +190,7 @@ const Wg03DashboardPage: React.FC = () => {
   } | null>(null);
 
   const wardsQuery = useWg01Wards();
-  const geoQuery = useWg01WardGeoJson();
+  // const geoQuery = useWg01WardGeoJson();
   const categoriesQuery = useWg03Categories();
   const kpisQuery = useWg03Kpis();
   const hotspotsQuery = useWg03Hotspots(wardFilter);
@@ -208,10 +209,7 @@ const Wg03DashboardPage: React.FC = () => {
   );
 
   // Separate unfiltered ward query for summary cards & action tracking + filtered query for Complaints tab
-  const summaryComplaintsQuery = useWg03Complaints({
-    wardNo: wardFilter,
-    limit: 500,
-  });
+  const summaryComplaintsQuery = useWg03SummaryComplaints(wardFilter);
 
   const complaintsQuery = useWg03Complaints({
     wardNo: wardFilter,
@@ -315,20 +313,31 @@ const Wg03DashboardPage: React.FC = () => {
   // Complaint Category Distribution (live counts grouped by category)
   const categoryDistribution = useMemo(() => {
     const counts = new Map<string, number>();
+    const labelMap = new Map<string, string>();
+    for (const cat of categoriesQuery.data ?? []) {
+      labelMap.set(cat.category_code, cat.label);
+    }
     for (const c of summaryComplaints) {
       counts.set(c.category_code, (counts.get(c.category_code) ?? 0) + 1);
+      if (c.category_label && !labelMap.has(c.category_code)) {
+        labelMap.set(c.category_code, c.category_label);
+      }
     }
-    const baseOrder = ['DIRTY_WATER', 'CONTAMINATION', 'NO_WATER', 'LOW_PRESSURE', 'PIPE_LEAK', 'IRREGULAR_SUPPLY'];
+    const baseOrder =
+      categoriesQuery.data && categoriesQuery.data.length > 0
+        ? categoriesQuery.data.map((c) => c.category_code)
+        : ['DIRTY_WATER', 'CONTAMINATION', 'NO_WATER', 'LOW_PRESSURE', 'PIPE_LEAK', 'IRREGULAR_SUPPLY'];
     const allCodes = new Set([...baseOrder, ...counts.keys()]);
     const rows = Array.from(allCodes).map((code) => ({
       code,
-      name: CATEGORY_LABELS[code] ?? formatCategoryName(code),
+      name: formatCategoryName(code, labelMap.get(code)),
+      fullName: labelMap.get(code) ?? CATEGORY_LABELS[code] ?? formatCategoryName(code),
       count: counts.get(code) ?? 0,
       color: CATEGORY_COLORS[code] ?? '#08B7C2',
     }));
     // Keep categories with data first, sorted descending by count
     return rows.sort((a, b) => b.count - a.count);
-  }, [summaryComplaints]);
+  }, [summaryComplaints, categoriesQuery.data]);
 
   // Locality Risk Overview (top localities from hotspots, sorted by severity then complaint count)
   const localityRisks = useMemo(() => {
@@ -383,6 +392,13 @@ const Wg03DashboardPage: React.FC = () => {
       ],
     };
   }, [summaryComplaints]);
+
+  const isRefreshing =
+    kpisQuery.isFetching ||
+    summaryComplaintsQuery.isFetching ||
+    complaintsQuery.isFetching ||
+    alertsQuery.isFetching ||
+    trendsQuery.isFetching;
 
   const handleRefreshAll = () => {
     void queryClient.invalidateQueries({ queryKey: WG03_QUERY_KEYS.all });
@@ -465,6 +481,15 @@ const Wg03DashboardPage: React.FC = () => {
     setStatusNotice({ tone: 'ok', text: `Complaint #${id} updated.` });
   };
 
+  const handleUploadCsv = async (csvText: string) => {
+    const res = await mutations.batchUploadCsv.mutateAsync(csvText);
+    setStatusNotice({
+      tone: res.rejected_count > 0 && res.created_count === 0 ? 'err' : 'ok',
+      text: `CSV import complete: ${res.created_count} created, ${res.duplicate_count} duplicate, ${res.rejected_count} rejected.`,
+    });
+    return res;
+  };
+
   return (
     <TooltipProvider delayDuration={200}>
       <div className="space-y-6 animate-fade-in pb-8">
@@ -512,35 +537,46 @@ const Wg03DashboardPage: React.FC = () => {
               </SelectContent>
             </Select>
 
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className={`h-8 sm:h-9 text-xs gap-1.5 ${WG01_FILTER_INPUT_CLASS}`}
-              onClick={handleRefreshAll}
-            >
-              <RefreshCw className="h-3.5 w-3.5" />
-              <span>Refresh</span>
-            </Button>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  type="button"
+                  size="icon"
+                  variant="outline"
+                  aria-label="Refresh"
+                  className={`h-8 w-8 sm:h-9 sm:w-9 ${WG01_FILTER_INPUT_CLASS}`}
+                  onClick={handleRefreshAll}
+                >
+                  <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent className="text-xs">
+                {isRefreshing ? 'Refreshing…' : 'Refresh'}
+              </TooltipContent>
+            </Tooltip>
 
             <Tooltip>
               <TooltipTrigger asChild>
                 <span>
                   <Button
                     type="button"
-                    size="sm"
-                    className={`h-8 sm:h-9 text-xs gap-1.5 px-3.5 ${WG01_PRIMARY_BTN_CLASS}`}
+                    size="icon"
+                    aria-label="Scan Complaints"
+                    className={`h-8 w-8 sm:h-9 sm:w-9 ${WG01_PRIMARY_BTN_CLASS}`}
                     disabled={!canEvaluate || mutations.evaluate.isPending}
                     onClick={handleRunDetection}
                   >
-                    <Play className="h-3.5 w-3.5" />
-                    <span>{mutations.evaluate.isPending ? 'Scanning…' : 'Scan Complaints'}</span>
+                    <Play
+                      className={`h-3.5 w-3.5 ${mutations.evaluate.isPending ? 'animate-pulse' : ''}`}
+                    />
                   </Button>
                 </span>
               </TooltipTrigger>
               <TooltipContent className="text-xs">
                 {canEvaluate
-                  ? 'Analyze repeated complaints and cross-check ward water supply'
+                  ? mutations.evaluate.isPending
+                    ? 'Scanning complaints…'
+                    : 'Scan Complaints — Analyze repeated complaints and cross-check ward water supply'
                   : 'Supervisor permissions required to trigger a scan'}
               </TooltipContent>
             </Tooltip>
@@ -609,6 +645,12 @@ const Wg03DashboardPage: React.FC = () => {
             <div className="p-4 sm:p-5 h-[270px]">
               {summaryComplaintsQuery.isLoading ? (
                 <SkeletonLoader variant="card" count={1} />
+              ) : summaryComplaintsQuery.isError ? (
+                <ErrorState
+                  message="Unable to load complaint category distribution."
+                  onRetry={() => void summaryComplaintsQuery.refetch()}
+                  className="h-full my-0"
+                />
               ) : summaryComplaints.length === 0 ? (
                 <EmptyState
                   title="No complaints in current scope"
@@ -637,7 +679,8 @@ const Wg03DashboardPage: React.FC = () => {
                     <YAxis
                       type="category"
                       dataKey="name"
-                      width={118}
+                      width={130}
+                      interval={0}
                       tick={{ fontSize: 12, fill: '#64748b', fontWeight: 600 }}
                       axisLine={false}
                       tickLine={false}
@@ -849,7 +892,7 @@ const Wg03DashboardPage: React.FC = () => {
               <TabsList className="grid w-full sm:w-auto sm:inline-grid grid-cols-2 lg:grid-cols-4 bg-slate-100 dark:bg-[#071F3B] mb-5 h-auto">
                 <TabsTrigger value="overview" className="gap-1.5 text-xs sm:text-sm cursor-pointer">
                   <MapPin className="h-3.5 w-3.5" />
-                  Hotspot Map &amp; Trends
+                  Trends &amp; Correlation
                 </TabsTrigger>
                 <TabsTrigger value="clusters" className="gap-1.5 text-xs sm:text-sm cursor-pointer">
                   <Activity className="h-3.5 w-3.5" />
@@ -866,16 +909,18 @@ const Wg03DashboardPage: React.FC = () => {
               </TabsList>
 
               <TabsContent value="overview" className="mt-0 space-y-5">
+                {/* Ward & Locality Hotspot Map (commented out)
                 <Wg03HotspotMap
                   geojson={geoQuery.data}
                   hotspots={allHotspots}
-                  complaints={allComplaints}
+                  complaints={summaryComplaints}
                   selectedWardNo={wardFilter ?? activeCorrelationWardNo}
                   isLoading={geoQuery.isLoading || hotspotsQuery.isLoading}
                   isError={geoQuery.isError}
                   onSelectWard={(wno) => handleSelectWard(wno, true)}
                   onRetry={() => void geoQuery.refetch()}
                 />
+                */}
 
                 <Wg03VolumeAndCorrelation
                   granularity={trendGranularity}
@@ -945,7 +990,7 @@ const Wg03DashboardPage: React.FC = () => {
                   onFromDateChange={setCustomFromDate}
                   onToDateChange={setCustomToDate}
                   onCreateComplaint={handleCreateComplaint}
-                  onUploadCsv={(csvText) => mutations.batchUploadCsv.mutateAsync(csvText)}
+                  onUploadCsv={handleUploadCsv}
                   onPatchComplaint={handlePatchComplaint}
                   onOpenWardDrawer={(wno) => handleSelectWard(wno, true)}
                   onRetry={() => void complaintsQuery.refetch()}

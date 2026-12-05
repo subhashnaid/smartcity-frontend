@@ -44,9 +44,12 @@ export class Wg03ApiError extends Error {
 
 async function fetchWg03Json<T>(path: string, init?: RequestInit): Promise<T> {
   const url = `${getWg03ApiBaseUrl()}/wg03${path}`;
+  const method = (init?.method ?? 'GET').toUpperCase();
+  const requestInit: RequestInit =
+    method === 'GET' ? { cache: init?.cache ?? 'no-store', ...init } : init ?? {};
   let res: Response;
   try {
-    res = await apiFetch(url, init);
+    res = await apiFetch(url, requestInit);
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Unable to reach WG-03 backend service';
     throw new Wg03ApiError(0, 'network_error', msg);
@@ -133,9 +136,41 @@ export function fetchWg03Complaints(params: {
   if (params.locality) qs.set('locality', params.locality);
   if (params.from) qs.set('from', params.from);
   if (params.to) qs.set('to', params.to);
-  qs.set('limit', String(params.limit ?? 50));
+  const safeLimit = Math.min(Math.max(params.limit ?? 50, 1), 200);
+  qs.set('limit', String(safeLimit));
   qs.set('offset', String(params.offset ?? 0));
   return fetchWg03Json<Wg03ComplaintsPage>(`/complaints?${qs.toString()}`);
+}
+
+export async function fetchAllWg03Complaints(params?: {
+  wardNo?: number;
+}): Promise<Wg03ComplaintsPage> {
+  const pageSize = 200;
+  const maxItems = 5000;
+  const firstPage = await fetchWg03Complaints({
+    wardNo: params?.wardNo,
+    limit: pageSize,
+    offset: 0,
+  });
+  const items = [...firstPage.items];
+  const targetTotal = Math.min(firstPage.total, maxItems);
+  let offset = pageSize;
+  while (items.length < targetTotal) {
+    const page = await fetchWg03Complaints({
+      wardNo: params?.wardNo,
+      limit: pageSize,
+      offset,
+    });
+    if (page.items.length === 0) break;
+    items.push(...page.items);
+    offset += page.items.length;
+  }
+  return {
+    items,
+    total: firstPage.total,
+    limit: items.length,
+    offset: 0,
+  };
 }
 
 export function fetchWg03ComplaintActions(complaintId: number): Promise<Wg03ComplaintAction[]> {

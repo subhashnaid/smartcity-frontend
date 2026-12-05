@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -188,6 +188,7 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
   const [newLat, setNewLat] = useState('');
   const [newLon, setNewLon] = useState('');
   const [newBusy, setNewBusy] = useState(false);
+  const [newError, setNewError] = useState<string | null>(null);
 
   // CSV import dialog
   const [csvOpen, setCsvOpen] = useState(false);
@@ -196,6 +197,7 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
   );
   const [csvResult, setCsvResult] = useState<Wg03BatchComplaintsResponse | null>(null);
   const [csvBusy, setCsvBusy] = useState(false);
+  const [csvError, setCsvError] = useState<string | null>(null);
 
   // Status update dialog
   const [editTarget, setEditTarget] = useState<Wg03Complaint | null>(null);
@@ -203,6 +205,17 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
   const [editOfficer, setEditOfficer] = useState('');
   const [editNotes, setEditNotes] = useState('');
   const [editBusy, setEditBusy] = useState(false);
+  const [editError, setEditError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPageIndex(0);
+  }, [statusFilter, categoryFilter, fromDate, toDate]);
+
+  useEffect(() => {
+    if (categories.length > 0 && !categories.some((c) => c.category_code === newCat)) {
+      setNewCat(categories[0].category_code);
+    }
+  }, [categories, newCat]);
 
   const catsByCode = useMemo(
     () => new Map(categories.map((c) => [c.category_code, c])),
@@ -232,6 +245,20 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
   const pageRows = filtered.slice(safePage * pageSize, (safePage + 1) * pageSize);
 
   const submitNew = async () => {
+    setNewError(null);
+    const hasLat = newLat.trim().length > 0;
+    const hasLon = newLon.trim().length > 0;
+    const latNum = hasLat ? Number(newLat) : null;
+    const lonNum = hasLon ? Number(newLon) : null;
+    if ((hasLat && Number.isNaN(latNum)) || (hasLon && Number.isNaN(lonNum))) {
+      setNewError('Latitude and longitude must be valid numbers.');
+      return;
+    }
+    if (newWard === 'GEO' && (latNum === null || lonNum === null)) {
+      setNewError('Enter both latitude and longitude to auto-resolve the ward via GPS.');
+      return;
+    }
+
     setNewBusy(true);
     try {
       await onCreateComplaint({
@@ -240,8 +267,8 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
         locality: newLocality.trim() || null,
         category_code: newCat,
         description: newDesc.trim() || null,
-        latitude: newLat.trim() ? Number(newLat) : null,
-        longitude: newLon.trim() ? Number(newLon) : null,
+        latitude: latNum,
+        longitude: lonNum,
         source: 'ui_portal',
       });
       setNewOpen(false);
@@ -249,16 +276,30 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
       setNewDesc('');
       setNewLat('');
       setNewLon('');
+    } catch (err) {
+      setNewError(err instanceof Error ? err.message : 'Failed to log complaint.');
     } finally {
       setNewBusy(false);
     }
   };
 
   const submitCsv = async () => {
+    setCsvError(null);
+    const nonEmptyLines = csvText
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter(Boolean);
+    if (nonEmptyLines.length < 2) {
+      setCsvError('Provide a CSV header row plus at least one complaint row.');
+      return;
+    }
+
     setCsvBusy(true);
     try {
       const res = await onUploadCsv(csvText);
       setCsvResult(res);
+    } catch (err) {
+      setCsvError(err instanceof Error ? err.message : 'CSV import failed.');
     } finally {
       setCsvBusy(false);
     }
@@ -269,10 +310,12 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
     setEditStatus(c.status);
     setEditOfficer(c.assigned_officer_name ?? '');
     setEditNotes('');
+    setEditError(null);
   };
 
   const submitEdit = async () => {
     if (!editTarget) return;
+    setEditError(null);
     setEditBusy(true);
     try {
       await onPatchComplaint(editTarget.complaint_id, {
@@ -281,6 +324,8 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
         notes: editNotes.trim() || null,
       });
       setEditTarget(null);
+    } catch (err) {
+      setEditError(err instanceof Error ? err.message : 'Failed to update complaint.');
     } finally {
       setEditBusy(false);
     }
@@ -369,6 +414,7 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
                     disabled={!canOperate}
                     onClick={() => {
                       setCsvResult(null);
+                      setCsvError(null);
                       setCsvOpen(true);
                     }}
                     className={`h-8 text-xs ${WG01_FILTER_INPUT_CLASS}`}
@@ -390,7 +436,10 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
                     type="button"
                     size="sm"
                     disabled={!canOperate}
-                    onClick={() => setNewOpen(true)}
+                    onClick={() => {
+                      setNewError(null);
+                      setNewOpen(true);
+                    }}
                     className={`h-8 text-xs px-3 ${WG01_PRIMARY_BTN_CLASS}`}
                   >
                     <Plus className="h-3.5 w-3.5 mr-1" />
@@ -703,6 +752,15 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
                 className="text-xs"
               />
             </div>
+            {newError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-800/60 dark:bg-red-950/50 dark:text-red-300"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                <span>{newError}</span>
+              </div>
+            )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" size="sm" onClick={() => setNewOpen(false)}>
@@ -748,6 +806,16 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
               rows={6}
               className="font-mono text-[11px]"
             />
+
+            {csvError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-800/60 dark:bg-red-950/50 dark:text-red-300"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                <span>{csvError}</span>
+              </div>
+            )}
 
             {csvResult && (
               <div className="space-y-2 rounded-lg border border-slate-200 dark:border-slate-800 p-3">
@@ -855,6 +923,15 @@ export const Wg03ComplaintsTab: React.FC<Wg03ComplaintsTabProps> = ({
                 className="text-xs"
               />
             </div>
+            {editError && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-800/60 dark:bg-red-950/50 dark:text-red-300"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                <span>{editError}</span>
+              </div>
+            )}
           </div>
           <DialogFooter>
             <Button type="button" variant="outline" size="sm" onClick={() => setEditTarget(null)}>

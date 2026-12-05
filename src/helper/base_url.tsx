@@ -19,8 +19,15 @@ export const DRAINAGE_BASE_URL = BASE_URL;
 export const SEWERAGE_BASE_URL = BASE_URL;
 export const GATEWAYS_BASE_URL = BASE_URL;
 
-export const YEARLY_FORECASTING_URL =
-  (import.meta.env?.VITE_YEARLY_FORECASTING_URL as string | undefined)?.trim().replace(/\/+$/, '') ||
-  "http://localhost:5174";
+const normalizeExternalUrl = (rawUrl: string | undefined, fallback: string): string => {
+  const trimmed = rawUrl?.trim().replace(/\/+$/, '');
+  const target = trimmed || fallback;
+  return /^https?:\/\//i.test(target) ? target : `https://${target}`;
+};
+
+export const YEARLY_FORECASTING_URL = normalizeExternalUrl(
+  import.meta.env?.VITE_YEARLY_FORECASTING_URL as string | undefined,
+  "https://smart-utility-demand-frontend.vercel.app"
+);
 
 

@@ -7,10 +7,14 @@ const statusBadgeVariants = cva(
   {
     variants: {
       status: {
-        online: 'bg-metric-online text-success-foreground',
-        warning: 'bg-metric-warning text-warning-foreground',
-        info: 'bg-metric-info text-primary-foreground',
-        offline: 'bg-metric-offline text-destructive-foreground',
+        online:
+          'bg-emerald-100 text-emerald-800 border border-emerald-300/80 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40',
+        warning:
+          'bg-amber-100 text-amber-800 border border-amber-300/80 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40',
+        info:
+          'bg-sky-100 text-sky-800 border border-sky-300/80 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/40',
+        offline:
+          'bg-red-100 text-red-800 border border-red-300/80 dark:bg-red-500/20 dark:text-red-300 dark:border-red-500/40',
       },
     },
     defaultVariants: {

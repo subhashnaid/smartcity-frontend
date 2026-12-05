@@ -4,6 +4,7 @@ import {
   batchCreateWg03ComplaintsJson,
   batchUploadWg03ComplaintsCsv,
   createWg03Complaint,
+  fetchAllWg03Complaints,
   fetchWg03Alerts,
   fetchWg03ComplaintActions,
   fetchWg03Complaints,
@@ -124,6 +125,16 @@ export function useWg03Complaints(
     queryKey: WG03_QUERY_KEYS.complaints(filters),
     queryFn: () => fetchWg03Complaints(filters),
     enabled,
+    staleTime: 20_000,
+    refetchInterval: POLL_MS,
+    retry: 1,
+  });
+}
+
+export function useWg03SummaryComplaints(wardNo?: number) {
+  return useQuery({
+    queryKey: WG03_QUERY_KEYS.complaints({ scope: 'summary', wardNo: wardNo ?? 'all' }),
+    queryFn: () => fetchAllWg03Complaints({ wardNo }),
     staleTime: 20_000,
     refetchInterval: POLL_MS,
     retry: 1,

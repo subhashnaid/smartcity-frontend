@@ -42,7 +42,6 @@ import BookParking from "./components/BookParking";
 const Wg01DashboardPage = lazy(() => import("./pages/dashboard/Wg01DashboardPage"));
 const Wg03DashboardPage = lazy(() => import("./pages/dashboard/Wg03DashboardPage"));
 const YearlyForecasting = lazy(() => import("./pages/dashboard/YearlyForecasting"));
-const YearlyForecastingDashboard = lazy(() => import("./pages/dashboard/YearlyForecastingDashboard"));
 
 const queryClient = new QueryClient();
 
@@ -138,20 +137,6 @@ const App = () => {
                       }
                     >
                       <YearlyForecasting />
-                    </Suspense>
-                  }
-                />
-                <Route
-                  path="/yearly-forecasting/dashboard"
-                  element={
-                    <Suspense
-                      fallback={
-                        <div className="p-6 text-sm text-muted-foreground">
-                          Loading MTMC GeoUtilityAI Dashboard...
-                        </div>
-                      }
-                    >
-                      <YearlyForecastingDashboard />
                     </Suspense>
                   }
                 />
