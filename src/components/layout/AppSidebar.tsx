@@ -67,7 +67,7 @@ export function AppSidebar() {
                 <Radio className="w-4 h-4 text-white" />
               </div>
               */}
-              <img src={logo} alt="Smart City Logo" className="w-8 h-8 object-contain shrink-0" />
+              <img src={logo} alt="Smart Grid Logo" className="w-8 h-8 object-contain shrink-0" />
               <div>
                 <h2 className="font-semibold text-sidebar-foreground">SmartCity</h2>
                 <p className="app-metadata-text text-sidebar-foreground/70">LoRa Network</p>
@@ -81,7 +81,7 @@ export function AppSidebar() {
                 <Radio className="w-4 h-4 text-white" />
               </div>
               */}
-              <img src={logo} alt="Smart City Logo" className="w-8 h-8 object-contain mx-auto" />
+              <img src={logo} alt="Smart Grid Logo" className="w-8 h-8 object-contain mx-auto" />
             </>
           )}
         </div>

@@ -144,9 +144,9 @@ const Auth = () => {
           {/* Logo & Branding */}
           <div className="flex items-center justify-center mb-1 w-full">
             <Link to="/" className="flex items-center gap-3 no-underline cursor-pointer transition-transform duration-200 hover:scale-[1.03]">
-              <img src={logo} alt="Smart City Logo" className="h-12 w-12 object-contain drop-shadow-[0_2px_8px_rgba(0,167,157,0.25)] shrink-0" />
+              <img src={logo} alt="Smart Grid Logo" className="h-12 w-12 object-contain drop-shadow-[0_2px_8px_rgba(0,167,157,0.25)] shrink-0" />
               <div className="flex flex-col">
-                <span className="text-[1.45rem] font-extrabold tracking-tight text-[#0e2238] dark:text-white leading-tight">Smart City</span>
+                <span className="text-[1.45rem] font-extrabold tracking-tight text-[#0e2238] dark:text-white leading-tight">Smart Grid</span>
                 <span className="text-xs font-semibold text-[#00A88F] dark:text-[#2DD4BF] tracking-wide leading-tight">Look • Monitor • Transform</span>
               </div>
             </Link>
@@ -205,7 +205,7 @@ const Auth = () => {
                 <p className="text-sm text-slate-600 dark:text-slate-300 m-0 leading-normal">
                   {isLogin 
                     ? "Enter your credentials to access your dashboard"
-                    : "Register for Smart City infrastructure access"
+                    : "Register for Smart Grid infrastructure access"
                   }
                 </p>
               </div>

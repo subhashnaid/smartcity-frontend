@@ -72,23 +72,27 @@ const About = () => {
   const techHighlights = [
     {
       icon: Network,
-      title: "LoRa IoT Infrastructure",
-      description: "Long-range, ultra-low power wireless communication covering municipal zones up to 15km.",
+      title: "LoRaWAN & Ultrasonic Telemetry",
+      description:
+        "Low-cost ultrasonic reservoir, drain, sewerage, and bin sensors communicating over long-range LoRaWAN gateways.",
     },
     {
       icon: Shield,
-      title: "Enterprise Security",
-      description: "End-to-end encryption with AES-128 keys and role-based access control protecting infrastructure.",
+      title: "AMRUT 2.0 Water Governance",
+      description:
+        "Automated 135 LPCD service-level measurement and locality-level repeated-complaint health-risk detection.",
     },
     {
       icon: Zap,
-      title: "Real-Time Processing",
-      description: "Sub-second event detection and telemetric stream processing with 99.8% guaranteed uptime.",
+      title: "Real-Time WebSocket & Time-Series Pipeline",
+      description:
+        "FastAPI, PostgreSQL, and InfluxDB power live status updates, automated hourly KPI jobs, and instant risk alerts.",
     },
     {
       icon: Globe,
-      title: "Scalable Architecture",
-      description: "Carrier-grade cloud architecture supporting tens of thousands of IoT gateways and edge nodes.",
+      title: "64-Ward Replicable Architecture",
+      description:
+        "Configured for Mangalagiri–Tadepalli Municipal Corporation (MTMC) and easily replicable across any Indian ULB.",
     },
   ];
 
@@ -101,10 +105,10 @@ const About = () => {
         <section className="container mx-auto px-4 mb-12 md:mb-16 max-w-5xl">
           <div className="text-center space-y-4 animate-fade-in-up">
             <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
-              Building <span className="text-[#0E7390] dark:text-[#2DD4BF]">Resilient Cities</span>
+              Unified <span className="text-[#0E7390] dark:text-[#2DD4BF]">Smart City &amp; Utility</span>
             </h1>
             <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              We empower municipalities and infrastructure operators to transform urban management through intelligent LoRa IoT monitoring.
+              Integrating real-time urban IoT monitoring, AMRUT 2.0 water governance, and multi-year utility planning for Mangalagiri–Tadepalli Municipal Corporation.
             </p>
           </div>
         </section>
@@ -113,10 +117,10 @@ const About = () => {
         <section className="container mx-auto px-4 mb-16 max-w-5xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { value: "200+", label: "Cities & Zones" },
-              { value: "50K+", label: "IoT Sensors" },
-              { value: "99.8%", label: "Platform Uptime" },
-              { value: "24/7", label: "Operations Support" },
+              { value: "64 Wards", label: "MTMC Coverage" },
+              { value: "16 Reservoirs", label: "Live Tank Telemetry" },
+              { value: "135 LPCD", label: "Service-Level Norm" },
+              { value: "24/7", label: "Automated Risk Alerts" },
             ].map((stat, index) => (
               <Card
                 key={index}

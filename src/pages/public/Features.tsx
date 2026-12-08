@@ -2,14 +2,18 @@ import { Card } from "@/components/ui/card";
 import Navigation from "@/components/LandingNav";
 import Footer from "@/components/Footer";
 import {
+  AlertTriangle,
+  ArrowRight,
+  BarChart3,
+  Bell,
+  CheckCircle2,
   Droplets,
+  Gauge,
+  LineChart,
   SquareParking,
   Trash2,
-  Bell,
-  BarChart3,
   Users,
-  CheckCircle2,
-  ArrowRight
+  Waves,
 } from "lucide-react";
 import { DrainageIcon } from "@/components/icons/DrainageIcon";
 import { Link } from "react-router-dom";
@@ -18,56 +22,116 @@ import { Button } from "@/components/ui/button";
 const Features = () => {
   const systems = [
     {
+      icon: Gauge,
+      title: "Water Supply Monitoring",
+      description:
+        "Automatically measures service-level indicators—hours of supply and per capita delivery (LPCD)—from low-cost ultrasonic tank sensors without ward-level flow meters.",
+      features: [
+        "Automatic Hours of Supply & LPCD calculation from tank drawdown",
+        "64-ward compliance tracking against the 135 LPCD service norm",
+        "Hourly ward-level supply timelines and data-completeness indicators",
+        "Reservoir-to-ward allocation with automated low-supply alerts",
+      ],
+      benefit: "Replaces manual estimates with continuous, sensor-measured municipal service-level data.",
+      link: "/water-governance/wg01",
+    },
+    {
+      icon: AlertTriangle,
+      title: "Water Grievance & Risk Monitoring",
+      description:
+        "Clusters citizen water complaints by locality and time—even after individual tickets are closed—to flag emerging health and distribution risks.",
+      features: [
+        "Automatic clustering of dirty-water, contamination, and no-water reports",
+        "Health-risk flags and Lab Test Recommended alerts for water quality",
+        "Post-closure recurrence detection when issues return in a locality",
+        "Cross-checks complaints against reservoir supply drops",
+      ],
+      benefit: "Turns isolated grievance tickets into actionable locality-level early warning signs.",
+      link: "/water-governance/wg03",
+    },
+    {
       icon: Droplets,
       title: "Water Tank Monitoring",
-      description: "Advanced ultrasonic sensor telemetry monitors municipal reservoir and overhead tank levels in real time across the urban grid.",
+      description:
+        "Real-time ultrasonic telemetry monitors 16 municipal GLSR and OHT reservoirs across the urban grid.",
       features: [
-        "Continuous water level telemetry with ±2% precision",
-        "Automatic overflow prevention and threshold alarms",
-        "Consumption forecasting and leakage anomaly detection",
-        "Geographic tank fleet mapping with battery diagnostics",
+        "Live water depth, available volume, and remaining tank capacity",
+        "Automatic overflow prevention and low-level threshold alarms",
+        "Storage-per-capita tracking across served ward populations",
+        "Ultrasonic sensor health and battery-life forecasting",
       ],
-      benefit: "Reduces non-revenue water loss by up to 30% and prevents dry-run pump damage.",
+      benefit: "Prevents dry-run pump damage, overflow losses, and unexpected reservoir depletion.",
       link: "/water-tank",
     },
     {
-      icon: SquareParking,
-      title: "Smart Parking Systems",
-      description: "Intelligent bay sensors and zone occupancy management to reduce urban congestion and streamline parking tariff collection.",
+      icon: DrainageIcon,
+      title: "Drainage & Condition Monitoring",
+      description:
+        "Proactive stormwater and drain condition monitoring with blockage detection and flood-risk alerts.",
       features: [
-        "Real-time bay occupancy detection across commercial zones",
-        "Peak hour turnover analytics and revenue projections",
-        "Driver guidance and spot reservation capabilities",
-        "Multi-zone utilization reporting and historical trends",
+        "Sub-surface drain water-level tracking and rate-of-rise alerts",
+        "Suspected blockage & silt buildup prioritization across wards",
+        "Critical flood-zone GIS mapping and sensor battery diagnostics",
+        "Rapid dispatch workflows before street inundation occurs",
       ],
-      benefit: "Increases parking bay turnover by 45% and minimizes urban traffic congestion.",
-      link: "/parking",
+      benefit: "Enables faster preventive maintenance and flood resilience during heavy rainfall.",
+      link: "/drainage",
+    },
+    {
+      icon: Waves,
+      title: "Sewerage Monitoring",
+      description:
+        "Continuous manhole and sewer network monitoring to detect blockages, overflow risks, and critical flow anomalies.",
+      features: [
+        "Real-time manhole level and overflow-risk classification",
+        "Suspected blockage detection across municipal sewer lines",
+        "Automated critical and warning alerts with ward context",
+        "Sensor uptime and battery-life forecasting",
+      ],
+      benefit: "Reduces sewage overflows and improves urban sanitation response times.",
+      link: "/sewerage",
     },
     {
       icon: Trash2,
       title: "Smart Waste Management",
-      description: "Optimized municipal sanitation with real-time fill level sensors, tamper detection, and dynamic truck route dispatch.",
+      description:
+        "Optimized municipal sanitation with real-time bin fill-level sensors, tamper detection, and collection tracking.",
       features: [
-        "Ultrasonic fill level monitoring with overflow warnings",
+        "Ultrasonic fill-level monitoring with overflow warnings",
         "Built-in fire, tilt, and tamper alert detection",
-        "Dynamic route generation for municipal collection fleets",
-        "Daily waste generation volume analysis across wards",
+        "Collection frequency and fill-to-empty turnaround analytics",
+        "Daily waste generation tracking across municipal wards",
       ],
-      benefit: "Cuts municipal collection diesel costs by 40% and eliminates overflow spills.",
+      benefit: "Cuts collection fuel costs and prevents roadside bin overflows.",
       link: "/bin-system",
     },
     {
-      icon: DrainageIcon,
-      title: "Drainage Monitoring",
-      description: "Proactive stormwater and underground manhole monitoring with high-water alerts for urban flood resilience.",
+      icon: SquareParking,
+      title: "Smart Parking Systems",
+      description:
+        "Intelligent bay sensors and zone occupancy management to reduce urban congestion and streamline parking operations.",
       features: [
-        "Sub-surface manhole chamber water level tracking",
-        "Early blockage warnings and storm runoff rate surge alerts",
-        "Underground sensor diagnostics and battery forecasting",
-        "Critical flood zone GIS mapping and historical rainfall correlation",
+        "Real-time bay occupancy detection across commercial zones",
+        "Spot reservation and QR-based booking workflows",
+        "Peak-hour turnover analytics and tariff tracking",
+        "Multi-zone utilization reporting and historical trends",
       ],
-      benefit: "Enables 90% faster emergency response to blockages before street inundation occurs.",
-      link: "/drainage",
+      benefit: "Improves parking bay turnover and reduces urban traffic congestion.",
+      link: "/parking",
+    },
+    {
+      icon: LineChart,
+      title: "Yearly Forecasting & Decision Support",
+      description:
+        "Connects daily Smart City telemetry with multi-year Smart Utility demand and infrastructure planning across 64 wards.",
+      features: [
+        "Multi-year municipal water demand and population growth projections",
+        "Pipeline capacity headroom and deficit-horizon analysis",
+        "What-if policy and conservation scenario modeling",
+        "Direct integration with the deployed Smart Utility Demand workspace",
+      ],
+      benefit: "Supports data-driven annual budgeting and long-term utility expansion.",
+      link: "/yearly-forecasting",
     },
   ];
 
@@ -113,10 +177,10 @@ const Features = () => {
         <section className="container mx-auto px-4 mb-14 max-w-5xl">
           <div className="text-center space-y-4 animate-fade-in-up">
             <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
-              Comprehensive <span className="text-[#0E7390] dark:text-[#2DD4BF]">IoT Platform</span>
+              Smart City &amp; <span className="text-[#0E7390] dark:text-[#2DD4BF]">Smart Utility</span> Features
             </h1>
             <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-              Four integrated monitoring systems powered by LoRa IoT technology, delivering real-time telemetry and operational intelligence.
+              Unified AMRUT 2.0 municipal monitoring, grievance intelligence, and multi-year utility forecasting in one platform.
             </p>
           </div>
         </section>

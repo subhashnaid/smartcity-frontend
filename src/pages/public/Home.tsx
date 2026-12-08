@@ -1,374 +1,369 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import Navigation from "@/components/LandingNav";
 import Footer from "@/components/Footer";
-import { 
-  Droplets, 
-  ParkingSquare, 
-  Trash2, 
-  TrendingUp, 
-  Shield, 
-  Zap,
+import {
+  // AlertTriangle,
   ArrowRight,
-  Wifi,
-  Car
+  Bell,
+  Building2,
+  ChevronRight,
+  Droplets,
+  Gauge,
+  LayoutGrid,
+  LineChart,
+  MapPin,
+  ParkingSquare,
+  ShieldAlert,
+  Trash2,
+  // TrendingUp,
+  Waves,
 } from "lucide-react";
 import { DrainageIcon } from "@/components/icons/DrainageIcon";
 import heroBg from "@/assets/home-daylight-bg.jpg";
 
 const Home = () => {
-  const systems = [
+  const heroStats = [
+    {
+      icon: MapPin,
+      value: "64 Wards",
+      label: "MTMC Coverage",
+      iconClass: "text-[#0891b2]",
+    },
     {
       icon: Droplets,
-      title: "Water Tanks",
-      description: "Real-time monitoring prevents overflow and reduces non-revenue water by up to 30%",
-      stat: "30% Reduction",
-      color: "from-blue-500 to-cyan-500",
+      value: "16 Reservoirs",
+      label: "Live Ultrasonic Telemetry",
+      iconClass: "text-[#0284c7]",
     },
     {
-      icon: ParkingSquare,
-      title: "Smart Parking",
-      description: "Optimize parking space utilization and reduce traffic congestion in urban areas",
-      stat: "45% Efficiency",
-      color: "from-purple-500 to-pink-500",
+      icon: Gauge,
+      value: "135 LPCD",
+      label: "Service-Level Norm",
+      iconClass: "text-[#059669]",
     },
     {
-      icon: Trash2,
-      title: "Smart Bins",
-      description: "Intelligent waste collection routes decrease fuel consumption and emissions",
-      stat: "40% Cost Savings",
-      color: "from-green-500 to-emerald-500",
-    },
-    {
-      icon: DrainageIcon,
-      title: "Drainage",
-      description: "Prevent flooding with proactive monitoring and rapid response to blockages",
-      stat: "Real-time Alerts",
-      color: "from-orange-500 to-rose-500",
+      icon: Bell,
+      value: "24/7",
+      label: "Automated Risk Alerts",
+      iconClass: "text-[#e11d48]",
     },
   ];
 
-  const benefits = [
+  /*
+  const focusAreas = [
     {
+      tag: "Water Supply",
+      title: "Measured Service-Level Data",
+      description:
+        "Automatic calculation of Hours of Supply and Per Capita Supply (LPCD) from low-cost ultrasonic tank sensors.",
+      icon: Droplets,
+      cardClass:
+        "bg-sky-50/95 border-sky-200/90 dark:bg-sky-950/40 dark:border-sky-700/50",
+      iconWrapClass:
+        "bg-sky-100 text-sky-700 border-sky-200 dark:bg-sky-500/20 dark:text-sky-300 dark:border-sky-500/40",
+      tagClass: "text-sky-700 dark:text-sky-300",
+    },
+    {
+      tag: "Water Grievances",
+      title: "Repeated Complaints as Warning Signs",
+      description:
+        "Clusters dirty-water & no-water grievances by locality—even after closure—to flag emerging health risks.",
+      icon: AlertTriangle,
+      cardClass:
+        "bg-amber-50/95 border-amber-200/90 dark:bg-amber-950/40 dark:border-amber-700/50",
+      iconWrapClass:
+        "bg-amber-100 text-amber-700 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/40",
+      tagClass: "text-amber-700 dark:text-amber-300",
+    },
+    {
+      tag: "Drainage & Sewerage",
+      title: "Drainage & Sewerage Resilience",
+      description:
+        "Real-time water-level, blockage, and overflow monitoring across drains and sewerage networks.",
+      icon: Waves,
+      cardClass:
+        "bg-emerald-50/95 border-emerald-200/90 dark:bg-emerald-950/40 dark:border-emerald-700/50",
+      iconWrapClass:
+        "bg-emerald-100 text-emerald-700 border-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40",
+      tagClass: "text-emerald-700 dark:text-emerald-300",
+    },
+    {
+      tag: "Utility Forecasting",
+      title: "Smart Utility Demand Forecasting",
+      description:
+        "Multi-year ward-level demand, pipeline headroom, and municipal planning decision support.",
       icon: TrendingUp,
-      title: "Efficiency",
-      description: "Optimize routes and reduce manual checks across all infrastructure",
+      cardClass:
+        "bg-violet-50/95 border-violet-200/90 dark:bg-violet-950/40 dark:border-violet-700/50",
+      iconWrapClass:
+        "bg-violet-100 text-violet-700 border-violet-200 dark:bg-violet-500/20 dark:text-violet-300 dark:border-violet-500/40",
+      tagClass: "text-violet-700 dark:text-violet-300",
+    },
+  ];
+  */
+
+  const unifiedSystems = [
+    {
+      title: "Water Tanks",
+      href: "/water-tank",
+      icon: Droplets,
+      iconClass: "text-sky-600 dark:text-sky-400",
+      bgClass: "bg-sky-50 dark:bg-sky-500/15",
     },
     {
-      icon: Shield,
-      title: "Compliance",
-      description: "Rapidly respond to critical alerts and maintain infrastructure safety",
+      title: "Water Supply",
+      href: "/water-governance/wg01",
+      icon: Gauge,
+      iconClass: "text-cyan-600 dark:text-cyan-400",
+      bgClass: "bg-cyan-50 dark:bg-cyan-500/15",
     },
     {
-      icon: Zap,
-      title: "Cost Savings",
-      description: "Reduce water loss, fuel consumption, and prevent infrastructure damage",
+      title: "Water Grievances",
+      href: "/water-governance/wg03",
+      icon: ShieldAlert,
+      iconClass: "text-amber-600 dark:text-amber-400",
+      bgClass: "bg-amber-50 dark:bg-amber-500/15",
+    },
+    {
+      title: "Drainage & Condition",
+      href: "/drainage",
+      icon: DrainageIcon,
+      iconClass: "text-teal-600 dark:text-teal-400",
+      bgClass: "bg-teal-50 dark:bg-teal-500/15",
+    },
+    {
+      title: "Sewerage",
+      href: "/sewerage",
+      icon: Waves,
+      iconClass: "text-blue-600 dark:text-blue-400",
+      bgClass: "bg-blue-50 dark:bg-blue-500/15",
+    },
+    {
+      title: "Smart Bins",
+      href: "/bin-system",
+      icon: Trash2,
+      iconClass: "text-emerald-600 dark:text-emerald-400",
+      bgClass: "bg-emerald-50 dark:bg-emerald-500/15",
+    },
+    {
+      title: "Smart Parking",
+      href: "/parking",
+      icon: ParkingSquare,
+      iconClass: "text-indigo-600 dark:text-indigo-400",
+      bgClass: "bg-indigo-50 dark:bg-indigo-500/15",
+    },
+    {
+      title: "Yearly Forecasting",
+      href: "/yearly-forecasting",
+      icon: LineChart,
+      iconClass: "text-emerald-600 dark:text-emerald-400",
+      bgClass: "bg-emerald-50 dark:bg-emerald-500/15",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
       <Navigation />
 
-      {/* Hero Section - Daylight Smart City Theme */}
-      <section className="relative bg-[#e0f2fe] overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24">
-        {/* Modern Daylight Smart City Background Image (Crystal Clear) */}
-        <div 
-          className="absolute inset-0 z-0 pointer-events-none" 
+      {/* Hero Section */}
+      <section className="relative overflow-hidden bg-[#e6f4fe] pt-24 pb-10 md:pt-28 md:pb-12">
+        {/* City Skyline Background + Light Daylight Contrast Overlay */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none opacity-85"
           style={{
             backgroundImage: `url(${heroBg})`,
-            backgroundSize: 'cover',
-            backgroundPosition: 'center bottom',
-            backgroundRepeat: 'no-repeat',
+            backgroundSize: "cover",
+            backgroundPosition: "center bottom",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            background:
+              "linear-gradient(105deg, rgba(240, 249, 255, 0.92) 0%, rgba(224, 242, 254, 0.78) 55%, rgba(224, 242, 254, 0.45) 100%)",
           }}
         />
 
-        {/* Floating IoT Constellation (Right / Skyline Area) */}
-        <div className="hidden lg:block absolute right-8 xl:right-24 top-20 xl:top-24 w-[340px] h-[280px] pointer-events-none z-10 animate-in fade-in duration-700">
-          {/* Subtle connecting constellation arcs */}
-          <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 340 280">
-            <defs>
-              <radialGradient id="skylineGlow" cx="50%" cy="45%" r="50%">
-                <stop offset="0%" stopColor="#bae6fd" stopOpacity="0.45" />
-                <stop offset="60%" stopColor="#e0f2fe" stopOpacity="0.2" />
-                <stop offset="100%" stopColor="#e0f2fe" stopOpacity="0" />
-              </radialGradient>
-            </defs>
-            <circle cx="170" cy="120" r="130" fill="url(#skylineGlow)" />
-            {/* Outer curved connective dashed arc connecting Trash -> Wifi -> Car */}
-            <path
-              d="M 28 100 C 65 20, 275 20, 312 100"
-              fill="none"
-              stroke="rgba(255, 255, 255, 0.95)"
-              strokeWidth="2.2"
-              strokeDasharray="5 6"
-            />
-            {/* Inner radial line to Droplets */}
-            <path
-              d="M 170 30 L 88 165"
-              fill="none"
-              stroke="rgba(255, 255, 255, 0.75)"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-            {/* Inner radial line to Parking */}
-            <path
-              d="M 170 30 L 252 165"
-              fill="none"
-              stroke="rgba(255, 255, 255, 0.75)"
-              strokeWidth="1.5"
-              strokeDasharray="4 4"
-            />
-          </svg>
-
-          {/* 1. Wifi / Connectivity (Top apex) */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-1 w-12 h-12 rounded-full bg-[#5ea8ff] shadow-[0_6px_20px_rgba(40,140,250,0.35)] border-2 border-white flex items-center justify-center transition-transform hover:scale-110">
-            <Wifi className="w-6 h-6 text-white stroke-[2.2]" />
-          </div>
-
-          {/* 2. Waste Management (Left) */}
-          <div className="absolute left-3 top-20 w-11 h-11 rounded-full bg-[#5ea8ff] shadow-[0_6px_20px_rgba(40,140,250,0.35)] border-2 border-white flex items-center justify-center transition-transform hover:scale-110">
-            <Trash2 className="w-5 h-5 text-white stroke-[2.2]" />
-          </div>
-
-          {/* 3. Water Monitoring (Lower-left) */}
-          <div className="absolute left-16 top-36 w-11 h-11 rounded-full bg-[#0288d1] shadow-[0_6px_20px_rgba(2,136,209,0.35)] border-2 border-white flex items-center justify-center transition-transform hover:scale-110">
-            <Droplets className="w-5 h-5 text-white stroke-[2.2]" />
-          </div>
-
-          {/* 4. Smart Parking (Lower-right) */}
-          <div className="absolute right-16 top-36 w-11 h-11 rounded-full bg-[#00897b] shadow-[0_6px_20px_rgba(0,137,123,0.35)] border-2 border-white flex items-center justify-center transition-transform hover:scale-110">
-            <span className="font-bold text-white text-base leading-none">P</span>
-          </div>
-
-          {/* 5. Smart Mobility / Car (Right) */}
-          <div className="absolute right-3 top-20 w-11 h-11 rounded-full bg-[#3b82f6] shadow-[0_6px_20px_rgba(59,130,246,0.35)] border-2 border-white flex items-center justify-center transition-transform hover:scale-110">
-            <Car className="w-5 h-5 text-white stroke-[2.2]" />
-          </div>
-        </div>
-
-        {/* Hero Main Content */}
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="space-y-6 sm:space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pt-4 md:pt-0 max-w-4xl mx-auto text-center">
-            <h1 className="text-[2.35rem] md:text-[4rem] font-black tracking-tight !text-[#0e2238] leading-[1.15] md:leading-[1.08]">
-              Intelligent Cities.<br />
-              <span className="text-[#00A88F] font-black">Real-Time</span> <span className="!text-[#0e2238]">Insights.</span>
+        {/* Hero Content */}
+        <div className="container mx-auto px-4 sm:px-6 relative z-10">
+          <div className="max-w-2xl space-y-5">
+            <h1 className="text-3xl sm:text-4xl lg:text-[3.1rem] font-extrabold tracking-tight text-[#0e2238] leading-[1.12]">
+              Integrated{" "}
+              <span className="text-[#009688]">Smart City &amp; Smart Utility</span>{" "}
+              Platform
             </h1>
-            <p className="!text-[#334155] !font-normal max-w-2xl mx-auto text-base sm:text-lg md:text-xl leading-relaxed">
-              Transform urban infrastructure with LoRa IoT monitoring. Manage water, parking, waste, and drainage systems from one intelligent platform.
+
+            <p className="text-sm sm:text-base md:text-[17px] text-[#334155] leading-relaxed max-w-xl font-medium">
+              A unified, IoT-enabled platform for AMRUT 2.0 municipal governance, combining
+              real-time infrastructure monitoring with utility analytics, grievance
+              intelligence, and demand forecasting.
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link to="/auth">
-                <Button size="lg" className="rounded-full bg-[#00A79D] hover:bg-[#008f86] text-white shadow-[0_4px_14px_rgba(0,167,157,0.25)] hover:shadow-[0_8px_24px_rgba(0,167,157,0.35)] hover:-translate-y-0.5 font-semibold px-8 py-3.5 text-base flex items-center gap-2 group transition-all duration-300">
+                <Button
+                  size="lg"
+                  className="rounded-lg bg-[#00A79D] hover:bg-[#008f86] text-white font-bold px-6 py-2.5 text-sm sm:text-base shadow-md flex items-center gap-2 group"
+                >
                   <span>Start Monitoring</span>
                   <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                 </Button>
               </Link>
               <Link to="/features">
-                <Button size="lg" variant="outline" className="rounded-full bg-white/95 hover:bg-white text-[#0e2238] hover:text-[#0e2238] border-[1.5px] border-[#334155] hover:border-[#0e2238] font-semibold px-8 py-3.5 text-base shadow-[0_2px_6px_rgba(0,0,0,0.04)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all duration-300">
-                  Explore Features
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="rounded-lg bg-white/95 hover:bg-white text-[#0e2238] hover:text-[#0e2238] border border-slate-300 font-semibold px-6 py-2.5 text-sm sm:text-base flex items-center gap-2 shadow-xs"
+                >
+                  <LayoutGrid className="w-4 h-4 text-[#0891b2]" />
+                  <span>Explore Features</span>
                 </Button>
               </Link>
             </div>
           </div>
 
-          {/* Statistics Cards */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 max-w-5xl mx-auto mt-12 md:mt-20 relative z-10">
-            {[
-              { 
-                icon: (
-                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#00A88F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.85.83 6.72 2.24L21 7" />
-                    <polyline points="21 3 21 7 17 7" />
-                    <polyline points="12 7 12 12 15 14" />
-                  </svg>
-                ), 
-                value: "99.8%", 
-                label: "SYSTEM UPTIME" 
-              },
-              { 
-                icon: (
-                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#00A88F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4.93 4.93a10 10 0 0 0 0 14.14" />
-                    <path d="M7.76 7.76a6 6 0 0 0 0 8.48" />
-                    <circle cx="12" cy="12" r="2" />
-                    <path d="M12 14v6" />
-                    <path d="M16.24 7.76a6 6 0 0 1 0 8.48" />
-                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-                  </svg>
-                ), 
-                value: "50K+", 
-                label: "IOT SENSORS" 
-              },
-              { 
-                icon: (
-                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#00A88F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
-                    <path d="M6 12H4a2 2 0 0 0-2 2v8h4" />
-                    <path d="M18 9h2a2 2 0 0 1 2 2v11h-4" />
-                    <path d="M10 6h4" />
-                    <path d="M10 10h4" />
-                    <path d="M10 14h4" />
-                    <path d="M10 18h4" />
-                  </svg>
-                ), 
-                value: "200+", 
-                label: "CITIES SERVED" 
-              },
-              { 
-                icon: (
-                  <svg className="w-7 h-7 sm:w-8 sm:h-8 text-[#00A88F]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 20h18" />
-                    <rect x="5" y="14" width="3" height="6" rx="0.5" />
-                    <rect x="11" y="9" width="3" height="11" rx="0.5" />
-                    <rect x="17" y="4" width="3" height="16" rx="0.5" />
-                  </svg>
-                ), 
-                value: "24/7", 
-                label: "MONITORING" 
-              },
-            ].map((stat, index) => (
-              <Card 
-                key={index} 
-                className="relative bg-white/95 backdrop-blur-md rounded-2xl border border-sky-100/80 p-5 sm:p-6 text-center shadow-[0_10px_30px_rgba(0,30,60,0.07)] hover:shadow-[0_16px_36px_rgba(0,30,60,0.12)] hover:-translate-y-1 hover:border-[#00A79D]/40 transition-all duration-300 flex flex-col items-center justify-center overflow-hidden"
-              >
-                <div className="mb-2 flex justify-center text-[#00A88F]">
-                  {stat.icon}
-                </div>
-                <div className="text-2xl sm:text-3xl lg:text-[34px] font-black text-[#0e2238] tracking-tight mb-1">
-                  {stat.value}
-                </div>
-                <div className="text-xs sm:text-[13px] font-semibold uppercase tracking-wider text-slate-500">
-                  {stat.label}
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Problem/Solution */}
-      <section className="py-20 bg-transparent md:bg-muted/50 relative overflow-hidden">
-        {/* Gradient Blobs */}
-        <div 
-          className="absolute w-[520px] h-[520px] bottom-[10%] left-[10%] rounded-full blur-[80px] pointer-events-none z-0 opacity-30 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(14, 116, 144, 0.45) 0%, rgba(14, 116, 144, 0) 70%)' }}
-        />
-        <div 
-          className="absolute w-[420px] h-[420px] -bottom-[60px] right-[25%] rounded-full blur-[80px] pointer-events-none z-0 opacity-30 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.35) 0%, rgba(16, 185, 129, 0.22) 50%, transparent 70%)' }}
-        />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-2xl mx-auto text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-[#0e2238] dark:text-slate-100 leading-tight mb-4">
-              Solving Critical Urban Challenges
-            </h2>
-            <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              Modern cities face infrastructure challenges that cost millions. Our IoT platform provides the solution.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {benefits.map((benefit, index) => (
-              <Card 
-                key={index} 
-                className="relative bg-white/80 dark:bg-[#0a1424]/75 backdrop-blur-xl border border-cyan-500/20 dark:border-cyan-500/25 rounded-2xl p-8 shadow-[0_12px_32px_-8px_rgba(14,116,144,0.12),0_1px_3px_0_rgba(0,0,0,0.04)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6),0_0_25px_-5px_rgba(6,182,212,0.12)] hover:-translate-y-1.5 hover:border-cyan-500/60 dark:hover:border-cyan-500/75 hover:shadow-[0_24px_48px_-12px_rgba(6,182,212,0.28),0_0_20px_2px_rgba(16,185,129,0.18)] dark:hover:shadow-[0_24px_50px_-10px_rgba(0,0,0,0.8),0_0_32px_4px_rgba(6,182,212,0.35)] transition-all duration-300 z-10 group"
-              >
-                <div className="p-3 rounded-lg bg-gradient-to-br from-[#10B981] via-[#06B6D4] to-[#0E7490] w-fit mb-4 shadow-[0_4px_14px_rgba(8,183,194,0.35)] transition-transform duration-300 group-hover:scale-110 group-hover:-translate-y-1">
-                  <benefit.icon className="h-5 w-5 md:h-6 md:w-6 text-white transition-transform duration-300 group-hover:rotate-6" />
-                </div>
-                <h3 className="text-xl font-bold text-[#0e2238] dark:text-slate-100 mb-3">
-                  {benefit.title}
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {benefit.description}
-                </p>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Core Systems */}
-      <section className="py-20 relative overflow-hidden">
-        <div 
-          className="absolute w-[480px] h-[480px] -top-[120px] -left-[120px] rounded-full blur-[80px] pointer-events-none z-0 opacity-30 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(16, 185, 129, 0.38) 0%, rgba(16, 185, 129, 0) 70%)' }}
-        />
-        <div 
-          className="absolute w-[540px] h-[540px] top-[15%] -right-[150px] rounded-full blur-[80px] pointer-events-none z-0 opacity-30 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.42) 0%, rgba(6, 182, 212, 0) 70%)' }}
-        />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-2xl mx-auto text-center mb-16">
-            <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-[#0e2238] dark:text-slate-100 leading-tight mb-4">
-              Four Essential Systems
-            </h2>
-            <p className="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
-              Monitor and manage your city's critical infrastructure from one unified platform
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-            {systems.map((system, index) => (
-              <Card
-                key={index}
-                className="relative bg-white/80 dark:bg-[#0a1424]/75 backdrop-blur-xl border border-cyan-500/20 dark:border-cyan-500/25 rounded-2xl p-8 shadow-[0_12px_32px_-8px_rgba(14,116,144,0.12),0_1px_3px_0_rgba(0,0,0,0.04)] dark:shadow-[0_16px_40px_-10px_rgba(0,0,0,0.6),0_0_25px_-5px_rgba(6,182,212,0.12)] hover:-translate-y-1.5 hover:border-cyan-500/60 dark:hover:border-cyan-500/75 hover:shadow-[0_24px_48px_-12px_rgba(6,182,212,0.28),0_0_20px_2px_rgba(16,185,129,0.18)] dark:hover:shadow-[0_24px_50px_-10px_rgba(0,0,0,0.8),0_0_32px_4px_rgba(6,182,212,0.35)] transition-all duration-300 z-10 group overflow-hidden"
-              >
-                <div className={`absolute inset-0 bg-gradient-to-br ${system.color} opacity-5 group-hover:opacity-10 transition-opacity`} />
-                <div className="relative">
-                  <div className={`p-4 rounded-xl bg-gradient-to-br ${system.color} w-fit mb-6 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.35)] border border-white/20 transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1`}>
-                    <system.icon className="h-6 w-6 md:h-8 md:w-8 text-white transition-transform duration-300 group-hover:rotate-3" />
+          {/* 4 Hero Stat Cards */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8 md:mt-10">
+            {heroStats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="flex items-center gap-3 rounded-xl border border-sky-200/90 bg-white/90 backdrop-blur-md px-4 py-3.5 shadow-[0_8px_24px_rgba(14,34,56,0.08)]"
+                >
+                  <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-200 flex items-center justify-center shrink-0">
+                    <Icon className={`w-5 h-5 ${stat.iconClass}`} />
                   </div>
-                  <h3 className="text-xl font-bold text-[#0e2238] dark:text-slate-100 mb-3">
-                    {system.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
-                    {system.description}
-                  </p>
-                  <div className="inline-block px-4 py-2 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/35 shadow-[0_0_14px_-3px_rgba(16,185,129,0.4)] text-xs font-bold">
-                    {system.stat}
+                  <div className="min-w-0">
+                    <div className="text-lg sm:text-xl font-extrabold text-[#0e2238] leading-tight truncate">
+                      {stat.value}
+                    </div>
+                    <div className="text-xs font-medium text-slate-600 truncate">
+                      {stat.label}
+                    </div>
                   </div>
                 </div>
-              </Card>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-transparent md:bg-muted/30 relative overflow-hidden">
-        <div 
-          className="absolute w-[540px] h-[540px] top-[15%] -right-[150px] rounded-full blur-[80px] pointer-events-none z-0 opacity-40 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(6, 182, 212, 0.42) 0%, rgba(6, 182, 212, 0) 70%)' }}
-        />
-        <div 
-          className="absolute w-[520px] h-[520px] bottom-[10%] left-[10%] rounded-full blur-[80px] pointer-events-none z-0 opacity-40 animate-pulse" 
-          style={{ background: 'radial-gradient(circle, rgba(14, 116, 144, 0.45) 0%, rgba(14, 116, 144, 0) 70%)' }}
-        />
-
-        <div className="container mx-auto px-4 relative z-10">
-          <Card 
-            className="max-w-4xl mx-auto p-10 sm:p-16 text-center relative z-10 rounded-3xl border-[1.5px] border-cyan-500/45 backdrop-blur-2xl shadow-[0_10px_35px_-5px_rgba(6,182,212,0.45)]"
-            style={{
-              background: 'radial-gradient(ellipse 90% 70% at 50% 0%, rgba(6, 182, 212, 0.18) 0%, transparent 75%), rgba(255, 255, 255, 0.85)'
-            }}
-          >
-            <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-[#0e2238] dark:text-slate-100 leading-tight mb-4">
-              Ready to Transform Your City?
+      {/* AMRUT 2.0 — 4 Key Focus Areas (commented out)
+      <section className="py-12 md:py-14 bg-slate-50/70 dark:bg-[#051121]">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="mb-6">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0e2238] dark:text-white tracking-tight">
+              AMRUT 2.0 — Key Focus Areas for Urban Utility Governance
             </h2>
-            <p className="text-base text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto leading-relaxed">
-              Join hundreds of cities already using our platform to build smarter, more efficient infrastructure
-            </p>
-            <Link to="/auth" className="block sm:inline-block">
-              <Button size="lg" className="w-full sm:w-auto rounded-xl px-8 py-3.5 bg-gradient-to-r from-[#10B981] via-[#06B6D4] to-[#0E7490] hover:opacity-95 text-white font-bold shadow-[0_10px_35px_-5px_rgba(6,182,212,0.45)] hover:shadow-[0_10px_35px_-5px_rgba(16,185,129,0.45)] border border-white/30 transition-all hover:scale-105 hover:-translate-y-1">
-                Get Started Today
-              </Button>
-            </Link>
-          </Card>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {focusAreas.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.tag}
+                  className={`rounded-xl border p-4 sm:p-5 flex items-start gap-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md ${item.cardClass}`}
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 mt-0.5 ${item.iconWrapClass}`}
+                  >
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <span
+                      className={`text-[11px] font-bold uppercase tracking-wider ${item.tagClass}`}
+                    >
+                      {item.tag}
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-[#0e2238] dark:text-white leading-snug mt-0.5">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-slate-700 dark:text-slate-300 leading-relaxed mt-1.5">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+      */}
+
+      {/* Unified Smart City & Smart Utility Systems */}
+      <section className="py-10 md:py-12 bg-background">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="mb-6 flex items-center gap-3">
+            <span className="h-7 w-1.5 rounded-full bg-gradient-to-b from-[#003060] to-[#00A0C0]" />
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#003060] dark:text-white tracking-tight">
+              Unified Smart City &amp; Smart Utility Systems
+            </h2>
+          </div>
+
+          <div className="mb-8 rounded-2xl border border-[#003060]/15 dark:border-[#00A0C0]/25 bg-gradient-to-br from-[#003060]/[0.03] via-white to-[#00A0C0]/[0.05] dark:from-[#003060]/40 dark:via-[#071F3B]/80 dark:to-[#004070]/30 p-6 sm:p-8 shadow-xs">
+            <div className="space-y-4 text-sm sm:text-[15px] leading-relaxed text-[#003060]/90 dark:text-slate-200 text-justify">
+              <p>
+                Our platform is an integrated, IoT-enabled urban governance solution engineered to unify{" "}
+                <span className="font-semibold text-[#003060] dark:text-[#00A0C0]">Smart City operations</span> and{" "}
+                <span className="font-semibold text-[#003060] dark:text-[#00A0C0]">Smart Utility management</span> within a
+                single, real-time command center. Designed for municipal corporations and urban local bodies—and aligned
+                with <span className="font-semibold text-[#00A0C0] dark:text-[#38bdf8]">AMRUT 2.0</span> service-level
+                benchmarks—it connects field-level sensors, gateways, and ward-level infrastructure into one cohesive
+                operational view, enabling city administrators to monitor live performance, detect anomalies early, and
+                respond proactively.
+              </p>
+              <p>
+                On the <span className="font-semibold text-[#003060] dark:text-[#00A0C0]">Smart Utility</span> front, the
+                system delivers continuous visibility across water supply, drainage, and sewerage networks. Using live
+                ultrasonic telemetry, it tracks reservoir and overhead tank levels, automatically calculates hours of
+                supply and per-capita water delivery (LPCD), and monitors drains and sewerage lines for blockages or
+                overflows. Its grievance intelligence engine goes beyond simple ticket tracking by clustering recurring
+                dirty-water and no-water complaints by locality—even after closure—to surface hidden network failures
+                and emerging public health risks, while multi-year demand forecasting supports long-term municipal
+                planning.
+              </p>
+              <p>
+                On the <span className="font-semibold text-[#003060] dark:text-[#00A0C0]">Smart City</span> front, the
+                platform streamlines day-to-day civic operations across wards, including smart parking management,
+                waste collection route optimization, and continuous health monitoring of connected gateways and field
+                devices. Backed by automated 24/7 risk alerts and role-based access control,{" "}
+                <span className="font-semibold text-[#00A0C0] dark:text-[#38bdf8]">
+                  Unified Smart City &amp; Smart Utility Systems
+                </span>{" "}
+                transforms fragmented municipal telemetry and citizen feedback into clear, actionable intelligence—helping
+                cities operate more efficiently, sustainably, and resiliently.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            {unifiedSystems.map((sys) => {
+              const Icon = sys.icon;
+              return (
+                <Link
+                  key={sys.title}
+                  to={sys.href}
+                  className="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#071F3B]/80 p-3.5 flex flex-col items-center justify-between text-center gap-2.5 shadow-xs hover:border-[#08B7C2]/60 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                >
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center ${sys.bgClass}`}
+                  >
+                    <Icon className={`w-5 h-5 ${sys.iconClass}`} />
+                  </div>
+                  <div className="flex items-center justify-center gap-1 w-full">
+                    <span className="text-xs font-bold text-[#0e2238] dark:text-slate-100 leading-tight">
+                      {sys.title}
+                    </span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#08B7C2] shrink-0 transition-colors" />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
