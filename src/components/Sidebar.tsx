@@ -41,7 +41,7 @@ const navigationItems: NavigationItem[] = [
     icon: LayoutGrid
   },
   {
-    title: 'Yearly Forecasting',
+    title: 'Smart Utility Intelligence',
     href: '/yearly-forecasting',
     icon: LineChart
   }
@@ -64,19 +64,22 @@ const smartSystems: NavigationItem[] = [
     icon: DrainageIcon
   },
   {
-    title: 'Drain Condition',
-    href: '/drain-condition',
-    icon: ShieldAlert
-  },
+    title: 'Car Parking',
+    href: '/parking',
+    icon: SquareParking
+  }
+];
+
+const smartUtilityServices: NavigationItem[] = [
   {
     title: 'Sewerage',
     href: '/sewerage',
     icon: Waves
   },
   {
-    title: 'Smart Parking',
-    href: '/parking',
-    icon: SquareParking
+    title: 'Drain Condition',
+    href: '/drain-condition',
+    icon: ShieldAlert
   },
   {
     title: 'Water Supply',
@@ -178,13 +181,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
   const dynamicConfigItems: NavigationItem[] = configurationItems.map((item) =>
     item.href === '/alerts'
       ? {
-          ...item,
-          badge: activeAlertCount > 0 ? activeAlertCount : undefined,
-          badgeTooltip:
-            activeAlertCount > 0
-              ? `${activeAlertCount} active alerts requiring attention`
-              : undefined,
-        }
+        ...item,
+        badge: activeAlertCount > 0 ? activeAlertCount : undefined,
+        badgeTooltip:
+          activeAlertCount > 0
+            ? `${activeAlertCount} active alerts requiring attention`
+            : undefined,
+      }
       : item
   );
 
@@ -225,6 +228,18 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
             </h2>
             <nav className="space-y-0.5">
               {smartSystems.map((item) => (
+                <NavItem key={item.href} item={item} onClick={onClose} />
+              ))}
+            </nav>
+          </div>
+
+          {/* Smart Utility Services */}
+          <div className="space-y-1">
+            <h2 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-[#8EA3BE] px-3 mb-2">
+              Smart Utility Services
+            </h2>
+            <nav className="space-y-0.5">
+              {smartUtilityServices.map((item) => (
                 <NavItem key={item.href} item={item} onClick={onClose} />
               ))}
             </nav>

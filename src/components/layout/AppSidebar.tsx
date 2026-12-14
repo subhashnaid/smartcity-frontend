@@ -9,6 +9,9 @@ import {
   Trash2,
   Radio,
   Activity,
+  Gauge,
+  ShieldAlert,
+  Waves,
 } from "lucide-react";
 import { DrainageIcon } from "@/components/icons/DrainageIcon";
 import { NavLink, useLocation } from "react-router-dom";
@@ -32,10 +35,16 @@ const mainNavItems = [
 ];
 
 const systemItems = [
-  { title: "Smart Water Tank", url: "/system/water", icon: Droplets },
-  { title: "Smart Parking", url: "/system/parking", icon: Car },
-  { title: "Drainage Monitoring", url: "/system/drainage", icon: DrainageIcon },
   { title: "Smart Bin", url: "/system/bins", icon: Trash2 },
+  { title: "Drainage", url: "/system/drainage", icon: DrainageIcon },
+  { title: "Car Parking", url: "/system/parking", icon: Car },
+];
+
+const utilityServiceItems = [
+  { title: "Sewerage", url: "/sewerage", icon: Waves },
+  { title: "Drainage Condition", url: "/drainage", icon: DrainageIcon },
+  { title: "Water Supply", url: "/water-governance/wg01", icon: Gauge },
+  { title: "Water Grievances", url: "/water-governance/wg03", icon: ShieldAlert },
 ];
 
 const adminItems = [
@@ -123,6 +132,31 @@ export function AppSidebar() {
                   <SidebarMenuButton asChild>
                     <NavLink 
                       to={item.url} 
+                      className={getNavClassName(item.url)}
+                      title={state === "collapsed" ? item.title : undefined}
+                    >
+                      <item.icon className="h-4 w-4 shrink-0" />
+                      {state !== "collapsed" && <span>{item.title}</span>}
+                    </NavLink>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        {/* Smart Utility Services */}
+        <SidebarGroup>
+          <SidebarGroupLabel className={state === "collapsed" ? "sr-only" : ""}>
+            Smart Utility Services
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {utilityServiceItems.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild>
+                    <NavLink
+                      to={item.url}
                       className={getNavClassName(item.url)}
                       title={state === "collapsed" ? item.title : undefined}
                     >
