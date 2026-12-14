@@ -407,10 +407,13 @@ export const Wg03VolumeAndCorrelation: React.FC<Wg03VolumeAndCorrelationProps> =
               </div>
 
               <p className="flex items-start gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-                <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-[#0E7390]" />
-                <span>
-                  {correlation.explanation} Note: Ultrasonic tank sensors measure reservoir levels; per-capita delivery is calculated from tank outflow.
+                <span
+                  title="Ultrasonic tank sensors measure reservoir levels; per-capita delivery is calculated from tank outflow."
+                  className="shrink-0 mt-0.5 cursor-help"
+                >
+                  <Info className="h-3.5 w-3.5 text-[#0E7390]" />
                 </span>
+                <span>{correlation.explanation}</span>
               </p>
             </>
           )}

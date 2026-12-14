@@ -104,8 +104,8 @@ const About = () => {
         {/* Mission */}
         <section className="container mx-auto px-4 mb-12 md:mb-16 max-w-5xl">
           <div className="text-center space-y-4 animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-slate-100 tracking-tight">
-              Unified <span className="text-[#0E7390] dark:text-[#2DD4BF]">Smart City &amp; Utility</span>
+            <h1 className="text-4xl md:text-5xl font-black text-[#003060] dark:text-slate-100 tracking-tight">
+              About <span className="text-[#00A0C0]">Smart City</span>
             </h1>
             <p className="text-base md:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
               Integrating real-time urban IoT monitoring, AMRUT 2.0 water governance, and multi-year utility planning for Mangalagiri–Tadepalli Municipal Corporation.

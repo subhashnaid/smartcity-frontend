@@ -10,11 +10,11 @@ const Footer = () => {
           {/* Brand & Mission */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3">
-              <img src={logo} alt="Smart Grid Logo" className="h-10 w-10 object-contain shrink-0" />
-              <span className="text-white font-bold text-lg tracking-tight">Smart Grid</span>
+              <img src={logo} alt="Smart City Logo" className="h-10 w-10 object-contain shrink-0" />
+              <span className="text-white font-bold text-lg tracking-tight">Smart City</span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
-              Smart Grid LoRa IoT Platform — Intelligent monitoring, real-time analytics, and municipal infrastructure management.
+              Smart City LoRa IoT Platform — Intelligent monitoring, real-time analytics, and municipal infrastructure management.
             </p>
             <div className="flex items-center gap-4 pt-1">
               <a
@@ -98,7 +98,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-800/80 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-500">© 2026 Smart Grid. All rights reserved.</p>
+          <p className="text-xs text-slate-500">© 2026 Smart City. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link to="/about" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Privacy Policy</Link>
             <Link to="/about" className="text-xs text-slate-500 hover:text-slate-300 transition-colors">Terms of Service</Link>

@@ -2082,4 +2082,32 @@ table td {
   transform: translateY(-1px) scale(1.06);
 }
 
-
+
+
+/* Platform Modules Seamless Horizontal Marquee */
+@keyframes smartgrid-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.smartgrid-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: smartgrid-marquee 44s linear infinite;
+}
+
+.smartgrid-marquee-viewport:hover .smartgrid-marquee-track,
+.smartgrid-marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .smartgrid-marquee-track {
+    animation: none;
+  }
+}

@@ -92,7 +92,7 @@ const Navigation = () => {
             <Link to="/" className="flex items-center gap-2 sm:gap-3 group min-w-0">
               <img
                 src={logo}
-                alt="Smart Grid Logo"
+                alt="Smart City Logo"
                 className="h-11 w-11 sm:h-12 sm:w-12 object-contain shrink-0 drop-shadow-[0_4px_10px_rgba(8,183,194,0.3)] transition-transform duration-200 group-hover:scale-105"
               />
 
@@ -102,7 +102,7 @@ const Navigation = () => {
                     isHome ? "text-[#0e2238]" : "text-foreground"
                   }`}
                 >
-                  Smart Grid
+                  Smart City
                 </span>
               </div>
             </Link>

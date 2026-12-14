@@ -94,9 +94,9 @@ const ResetPassword = () => {
           {/* Logo */}
           <div className="text-center space-y-2">
             <Link to="/" className="inline-flex items-center justify-center gap-3 mb-2 group">
-              <img src={logo} alt="Smart Grid Logo" className="h-12 w-12 object-contain" />
+              <img src={logo} alt="Smart City Logo" className="h-12 w-12 object-contain" />
               <div className="text-left">
-                <span className="block text-xl font-black text-[#0e2238] tracking-tight">Smart Grid</span>
+                <span className="block text-xl font-black text-[#0e2238] tracking-tight">Smart City</span>
                 <span className="block text-[11px] font-semibold text-[#00A88F] tracking-wide uppercase">Look • Monitor • Transform</span>
               </div>
             </Link>

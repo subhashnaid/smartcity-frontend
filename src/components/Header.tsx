@@ -71,10 +71,10 @@ const Header: React.FC<HeaderProps> = ({ onMenuClick, isDarkMode, onThemeToggle 
             className="flex items-center gap-2.5 group cursor-pointer min-w-0"
             onClick={() => navigate('/dashboard')}
           >
-            <img src={logo} alt="Smart Grid Logo" className="h-9 w-9 object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(8,183,194,0.3)] select-none pointer-events-none" />
+            <img src={logo} alt="Smart City Logo" className="h-9 w-9 object-contain shrink-0 drop-shadow-[0_2px_8px_rgba(8,183,194,0.3)] select-none pointer-events-none" />
             <div className="flex flex-col justify-center min-w-0">
               <span className="text-lg font-bold text-foreground leading-tight tracking-tight truncate">
-                Smart Grid
+                Smart City
               </span>
             </div>
           </div>
